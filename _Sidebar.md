@@ -1,0 +1,3 @@
+- [Home](Home)
+- [Debug Mode](Debug-Mode)
+- [Multi-Device Sync](Multi-Device-Sync)
