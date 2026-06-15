@@ -34,9 +34,10 @@ automatically:
   never in the dive database, and never sent anywhere else.
 
 <div class="tip">
-<strong>One library, many devices:</strong> Sync is built around a single shared
-dive log that all of your devices read from and write to &mdash; not separate
-logs that occasionally copy to each other.
+<strong>One library, many devices:</strong> Each device keeps its own complete
+copy of your dive log. Submersion automatically shares each device's changes and
+merges in everyone else's, so every device ends up with the same library &mdash;
+you never have to reconcile copies by hand.
 </div>
 
 ## Choosing a Storage Backend
