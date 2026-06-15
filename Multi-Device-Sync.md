@@ -236,17 +236,6 @@ Enter the **same four values** on each additional device
 at the **Combine Libraries?** prompt. All of your devices now share one log
 through R2.
 
-### Jurisdiction Endpoints
-
-If you created the bucket with a jurisdiction for data residency, use the matching
-endpoint hostname in the **Endpoint URL** field:
-
-| Jurisdiction | Endpoint |
-|--------------|----------|
-| Default | `https://<account-id>.r2.cloudflarestorage.com` |
-| EU | `https://<account-id>.eu.r2.cloudflarestorage.com` |
-| FedRAMP | `https://<account-id>.fedramp.r2.cloudflarestorage.com` |
-
 ### R2 Troubleshooting
 
 | Problem | What to try |
