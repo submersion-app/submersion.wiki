@@ -112,6 +112,8 @@ Under **Settings &rarr; Cloud Sync** you control when syncs happen:
 | **Sync Now** | Trigger a sync manually. |
 | **Last Sync** | Shows when the last successful sync ran. |
 
+[More about the Settings page &rarr;](Settings)
+
 ## Switching or Removing a Backend
 
 If you switch a device from one backend to another, Submersion confirms first:
