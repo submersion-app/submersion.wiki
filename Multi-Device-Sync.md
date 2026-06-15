@@ -31,7 +31,7 @@ automatically:
   **combine** the two libraries before merging anything (see **Adding More
   Devices** below).
 - Your connection details are stored in the device's secure keychain &mdash;
-  never in the dive database, and never sent to Submersion.
+  never in the dive database, and never sent anywhere else.
 
 <div class="tip">
 <strong>One library, many devices:</strong> Sync is built around a single shared
