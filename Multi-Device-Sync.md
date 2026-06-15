@@ -31,7 +31,7 @@ automatically:
   **combine** the two libraries before merging anything (see **Adding More
   Devices** below).
 - Your connection details are stored in the device's secure keychain &mdash;
-  never in the dive database, and never sent anywhere else.
+  never in the dive database, and never sent to Submersion.
 
 <div class="tip">
 <strong>One library, many devices:</strong> Each device keeps its own complete
@@ -179,10 +179,7 @@ to look it up separately.
 1. On the R2 page, select **Create bucket**.
 2. Enter a **bucket name** &mdash; lowercase letters, numbers, and hyphens; 3&ndash;63
    characters; it cannot start or end with a hyphen. For example, `my-dive-log`.
-3. Optionally choose a **Location** to keep data near you. For strict
-   data-residency needs, choose **Specify jurisdiction** (for example, **EU**)
-   instead &mdash; note that this changes your endpoint hostname (see
-   **Jurisdiction Endpoints** below).
+3. Optionally choose a **Location** to keep data near you.
 4. Create the bucket and note its name &mdash; you will enter it in Submersion.
 
 ### 3. Create API Credentials (Access Keys)
@@ -234,7 +231,7 @@ the secret, you will have to create a new token.
 Enter the **same four values** on each additional device
 (**Settings &rarr; Cloud Sync &rarr; S3-Compatible Storage**), tap
 **Test Connection**, then **Save**. On the first sync, choose **Merge and Sync**
-at the **Combine Libraries?** prompt. All of your devices now share one log
+at the **Combine Libraries?** prompt. All of your devices now share one library
 through R2.
 
 ### R2 Troubleshooting
