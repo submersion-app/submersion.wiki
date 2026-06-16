@@ -1,207 +1,181 @@
-# Equipment Management
+# Equipment
 
-Track all your diving gear, monitor service schedules, and never miss a maintenance deadline.
+Track your gear, log its service history, and see at a glance what needs attention before your next dive.
 
-## Equipment Catalog
+> [!NOTE]
+> **Where to find it:** Select **Equipment** in the navigation rail on the left. The page opens with two tabs: **Equipment** (individual items) and **Sets** (named collections).
 
-The **Gear** tab shows all your equipment with status indicators.
+<!-- screenshot: images/equipment/item-detail.png — equipment item detail showing service status -->
 
-### Status Indicators
+## Adding gear
 
-The following statuses are defined in the `EquipmentStatus` enum:
+Tap the **+** button to create a new equipment item. Every item requires a name and a type; all other fields are optional.
 
-| Status | Color | Meaning |
-|--------|-------|---------|
-| **Active** | Green | Good to use |
-| **Needs Service** | Yellow | Service due soon |
-| **In Service** | Blue | Currently being serviced |
-| **Retired** | Gray | No longer in use |
-| **Loaned Out** | -- | Equipment lent to someone else |
-| **Lost** | -- | Equipment lost |
+### Fields
 
-**Note:** "Overdue" is not a discrete status. It is a computed property (`isServiceDue`) derived from the last service date and service interval. When service is overdue, the item's badge turns red, but the underlying status remains unchanged.
-
-## Adding Equipment
-
-1. Tap **+ Add Gear** from the Gear tab
-2. Fill in the equipment details
-3. Set service interval if applicable
-4. Save
-
-### Equipment Fields
-
-| Field | Description |
-|-------|-------------|
-| **Name** | Your name for this item |
+| Field | Notes |
+|-------|-------|
+| **Name** | Your label for this item — e.g., "Primary reg" |
 | **Type** | Category (see types below) |
 | **Brand** | Manufacturer |
 | **Model** | Product model |
-| **Serial Number** | For warranty/service |
-| **Size** | S, M, L, XL, or specific |
-| **Status** | Current status |
-| **Purchase Date** | When you bought it |
-| **Purchase Price** | Cost and currency |
-| **Last Service Date** | Most recent service |
-| **Service Interval** | Days between services |
-| **Notes** | Additional info |
+| **Serial number** | Useful for warranty and service records |
+| **Size** | Free text — S, M, L, XL, or a specific measurement |
+| **Status** | Current state of the item (see statuses below) |
+| **Purchase date** | Date you acquired the item |
+| **Purchase price** | Cost and currency code (e.g., USD) |
+| **Last service date** | Most recent service; used to compute the next due date |
+| **Service interval** | Number of days between required services |
+| **Notes** | Any additional information |
 
-### Equipment Types
+### Equipment types
 
-Submersion supports 18 equipment types:
+Submersion recognises 18 equipment types:
 
-| Type | Examples |
-|------|----------|
-| **Regulator** | First & second stages |
-| **BCD** | Back-inflate, jacket, wing |
-| **Wetsuit** | 3mm, 5mm, 7mm |
-| **Drysuit** | Neoprene, trilam |
-| **Fins** | Open heel, full foot |
-| **Mask** | Single lens, dual lens |
-| **Computer** | Wrist, console, AI |
-| **Tank** | Personal tanks |
-| **Weights** | Belt weights, pouches |
-| **Light** | Primary, backup |
-| **Camera** | Housing, strobes |
-| **SMB** | Surface marker buoys |
-| **Reel** | Finger spool, reel |
-| **Knife** | Cutting tools |
-| **Hood** | Hoods and caps |
-| **Gloves** | 2mm, 3mm, 5mm |
-| **Boots** | Neoprene boots |
-| **Other** | Anything else |
+Regulator, BCD, Wetsuit, Drysuit, Fins, Mask, Dive Computer, Tank, Weights, Light, Camera, SMB, Reel, Knife, Hood, Gloves, Boots, Other.
 
-## Service Tracking
+### Statuses
 
-### Setting Service Intervals
+| Status | Meaning |
+|--------|---------|
+| **Active** | In use and in good condition |
+| **Needs Service** | Mark items you want to service soon |
+| **In Service** | Currently at the shop or being repaired |
+| **Retired** | No longer in use; kept for history |
+| **Loaned Out** | Lent to someone else |
+| **Lost** | Cannot be located |
 
-Common service intervals:
+> [!NOTE]
+> "Overdue" is not a discrete status. It is a computed property: when today's date is past `lastServiceDate + serviceIntervalDays`, the item is flagged overdue automatically. The icon turns red and a warning banner appears on the detail page, but the status field itself remains unchanged.
 
-| Equipment | Typical Interval |
-|-----------|------------------|
-| Regulator | 1 year / 100 dives |
-| BCD | 1 year |
-| Computer | Battery dependent |
-| Cylinder | Visual: 1 year, Hydro: 5 years |
+## Service records and maintenance reminders
 
-### Service Reminders
+<!-- screenshot: images/equipment/service-reminders.png — service reminders list on item detail -->
 
-When service is due:
+### Logging a service record
 
-- Yellow badge appears 30 days before
-- Red badge when overdue
-- Notification in equipment list
+Open an equipment item, then tap **Add** in the **Service history** section. Each record captures:
 
-### Recording Service
+| Field | Notes |
+|-------|-------|
+| **Service type** | Annual Service, Repair, Inspection, Overhaul, Part Replacement, Cleaning, Calibration, Warranty Service, Recall/Safety, Other |
+| **Service date** | Date the work was done |
+| **Provider** | Shop or technician name (optional) |
+| **Cost** | What you paid (optional) |
+| **Next service due** | If you know the next target date, set it here — this updates the item's next-due display |
+| **Notes** | What was done, parts replaced, etc. |
 
-1. Open the equipment detail page
-2. Tap **Service History**
-3. Tap **+ Add Service**
-4. Enter service details
+The **Service history** section on the detail page totals all costs across records and lists every entry. Tap any record to edit it; use the overflow menu on a record to delete it.
 
-Service record fields:
+### Service interval and due date
 
-- **Service Type** - Annual, Repair, Inspection, etc.
-- **Date** - When serviced
-- **Provider** - Shop or technician
-- **Cost** - Service cost
-- **Next Due** - When next service needed
-- **Notes** - What was done
+If you set a **service interval** on the item, Submersion calculates the next due date as `lastServiceDate + intervalDays`. The detail page shows:
 
-## Equipment Sets
+- Last service date
+- Next service due date
+- A countdown or overdue indicator (positive = days remaining, negative = days overdue)
 
-Group equipment into sets for quick selection:
+When service is overdue, the item's icon changes to the error colour and a banner appears at the top of its detail page.
 
-### Creating a Set
+### Maintenance reminders (iOS and Android)
 
-1. Go to **Gear** > **Sets**
-2. Tap **+ Create Set**
-3. Name the set (e.g., "Tropical", "Cold Water")
-4. Select equipment items
-5. Save
+On mobile, Submersion can send local push notifications before service is due. Global defaults live in **Settings → Notifications**:
 
-### Using Sets
+| Setting | Default / Options |
+|---------|------------------|
+| **Service reminders** | On / Off |
+| **Reminder schedule** | Select any combination of 7, 14, or 30 days before the due date |
+| **Reminder time** | Time of day to deliver the notification (default 09:00 local) |
 
-When logging a dive:
+Notifications fire when the app launches and — as a backup — during background refresh. Tapping a notification opens the item's detail page directly.
 
-1. Go to the Equipment section
-2. Tap **Apply Set**
-3. Select a set
-4. All items are linked to the dive
+**Per-item overrides** are available in the edit form under **Notifications**:
 
-## Per-Dive Tracking
+- **Use custom reminders** — override the global schedule with a different set of day intervals (7, 14, 30) for this item only.
+- **Disable reminders** — suppress notifications for this item entirely, even when the global setting is on.
 
-### Linking Equipment
+Leaving both switches off means the item inherits the global settings.
 
-For each dive, you can link the equipment you used:
+> [!TIP]
+> The reminder system only fires when a service interval is set on the item. If you have not set an interval, no reminder is scheduled regardless of the notification settings.
 
-1. In the dive entry form, find **Equipment**
-2. Tap **Add Equipment**
-3. Select items from your catalog
-4. Repeat for all gear used
+## Equipment sets
 
-### Benefits
+<!-- screenshot: images/equipment/equipment-sets.png — equipment sets tab showing named sets -->
 
-- Track equipment usage over time
-- Know which gear was used when issues occurred
-- See total dives per equipment item
+An equipment set is a named collection of items — for example, "Tropical" or "Cold water drysuit". Sets let you select a full configuration in one step when logging a dive.
 
-## Tank Presets
+### Creating a set
 
-Common tank configurations are available as presets:
+1. Open **Equipment** and tap the **Sets** tab.
+2. Tap **+** to create a new set.
+3. Give the set a name and an optional description.
+4. Select the items to include by tapping them in the list of active equipment.
+5. Save.
 
-| Preset | Volume | Working Pressure |
-|--------|--------|------------------|
-| **AL40** | 5.7L | 207 bar |
-| **AL63** | 9L | 207 bar |
-| **AL80** | 11.1L | 207 bar |
-| **HP80** | 10.2L | 234 bar |
-| **HP100** | 12.9L | 234 bar |
-| **HP120** | 15.1L | 234 bar |
-| **LP85** | 12L | 193 bar |
-| **Steel 10L** | 10L | 200 bar |
-| **Steel 12L** | 12L | 200 bar |
-| **Steel 15L** | 15L | 200 bar |
+You can edit a set at any time to add or remove items or rename it.
 
-<div class="tip">
-<strong>Tip:</strong> You can also create custom tank presets in Settings.
-</div>
+### Using a set on a dive
 
-## Weight Calculator
+When logging or editing a dive, find the equipment section and tap **Apply set**. Select a set from the list to attach all of its items to that dive at once. You can still add or remove individual items after applying a set.
 
-The built-in weight calculator helps determine proper weighting:
+> [!TIP]
+> Sets reference items, not copies of them. If you later retire an item that belongs to a set, the set remains intact but that item will appear as retired when the set is applied.
 
-1. Go to **Gear** > **Weight Calculator** (or Tools)
-2. Select your exposure suit type and thickness
-3. Select tank type
-4. Select water type (salt/fresh)
-5. View recommended weight
+## Tank presets
 
-## Equipment Tips
+Submersion includes built-in presets for common scuba cylinder configurations. Presets record the physical attributes of a tank (water volume, working pressure, and material) so you do not have to type them each time you add a tank to a dive.
 
-### Organization
+### Built-in presets
 
-- Name items clearly: "Primary Perdix" vs just "Computer"
-- Add serial numbers for warranty claims
-- Take photos of equipment (feature planned)
+| Preset | Volume | Working pressure | Material | Rated capacity |
+|--------|--------|-----------------|----------|----------------|
+| **AL80** | 11.1 L | 207 bar (3 000 psi) | Aluminum | 77.4 cu ft |
+| **AL63** | 9.0 L | 207 bar (3 000 psi) | Aluminum | 63 cu ft |
+| **AL40** | 5.7 L | 207 bar (3 000 psi) | Aluminum | 40 cu ft |
+| **HP120** | 15.3 L | 237 bar (3 442 psi) | Steel | 120 cu ft |
+| **HP100** | 12.9 L | 237 bar (3 442 psi) | Steel | 100 cu ft |
+| **HP80** | 10.2 L | 237 bar (3 442 psi) | Steel | 80 cu ft |
+| **LP85** | 13.0 L | 182 bar (2 640 psi) | Steel | 85 cu ft |
+| **Steel 15L** | 15.0 L | 200 bar | Steel | — |
+| **Steel 12L** | 12.0 L | 200 bar | Steel | — |
+| **Steel 10L** | 10.0 L | 200 bar | Steel | — |
+| **AL40 Stage** | 5.7 L | 207 bar (3 000 psi) | Aluminum | 40 cu ft |
+| **AL30 Stage** | 4.3 L | 207 bar (3 000 psi) | Aluminum | 30 cu ft |
 
-### Service Records
+> [!NOTE]
+> Pressures for aluminum and high-pressure steel tanks are derived from exact PSI-to-bar conversions (1 psi = 1/14.5038 bar), so they display correctly in both bar and PSI. The rounded values in the table above are for readability.
 
-- Keep receipts attached to service records (notes)
-- Track cumulative service costs
-- Note any issues found during service
+### Custom presets
 
-### Retirement
+Go to **Settings → Tank Presets** to create custom presets for cylinders not in the built-in list, or to add local variants.
 
-When equipment is no longer usable:
+### Default tank preset
 
-1. Set status to **Retired**
-2. Add notes explaining why
-3. Item remains in history but not active
+In **Settings → Tank Presets**, you can mark one preset as your **default**. The default preset is:
 
-### Loaned Equipment
+- **Applied automatically** when you add a tank to a new dive — the volume, working pressure, and material fields are pre-filled from the preset.
+- **Optionally applied to imports** — enable **Apply default tank to imports** to fill in missing tank fields (volume, working pressure, material) on imported dives that do not include complete tank data. Fields that already have values are never overwritten.
 
-Track borrowed/loaned gear:
+The system default is **AL80**. Deleting the preset marked as default resets the default back to AL80.
 
-1. Set status to **Loaned Out**
-2. Add note with who has it
-3. Update when returned
+> [!TIP]
+> The default preset sets the physical tank attributes only — volume, working pressure, and material. The start pressure for a dive comes from **Settings → Default start pressure**, which is a separate field.
+
+## Equipment usage stats
+
+On the detail page for any item, Submersion shows how many dives and trips that item has been linked to. These counts are live: tapping the dive count filters the dive list to show only dives where that item was used; tapping the trip count filters the trip list similarly.
+
+The equipment summary (visible when no item is selected on wider screens) shows a quick overview:
+
+- Total items in your catalog
+- Active items
+- Items with service overdue (if any), with a shortcut to each
+- Total purchase value of all items where a price is recorded
+
+## See also
+
+- [Dive Logging](Dive-Logging) — link equipment to individual dives
+- [Trips](Trips) — see which gear you brought on a trip
+- [Settings](Settings) — configure notification defaults, default tank preset, and start pressure
+- [Import/Export](Import-Export) — import dives with tank data that can be matched to presets
