@@ -1,163 +1,130 @@
 # Installation
 
-Submersion runs on iOS, Android, macOS, Windows, and Linux. Choose your platform below.
+Submersion runs on iOS, Android, macOS, Windows, and Linux — download it from
+your platform's store or from GitHub Releases, then open it and dive in.
 
-## Requirements
+## iOS
 
-| Platform | Minimum Version |
+Install Submersion from the App Store:
+
+**[Submersion Dive Log on the App Store](https://apps.apple.com/us/app/submersion-dive-log/id6757456915)**
+
+Requires **iOS 14** or later. Once installed, the App Store keeps Submersion
+up to date automatically.
+
+## Android
+
+Download the latest APK from
+**[GitHub Releases](https://github.com/submersion-app/submersion/releases)**.
+
+Requires **Android 8.0 (API 26)** or later.
+
+> [!NOTE]
+> Because the APK comes from outside the Play Store, Android will ask you to
+> allow installation from unknown sources when you open the file. This is
+> normal for sideloaded apps. Submersion's built-in updater will notify you
+> when a new version is available so you can download and install it the same
+> way.
+
+## macOS
+
+Download the latest **DMG** from
+**[GitHub Releases](https://github.com/submersion-app/submersion/releases)**
+(`Submersion-vX.Y.Z-macOS.dmg`).
+
+Requires **macOS 11 Big Sur** or later.
+
+Open the DMG, drag Submersion to your Applications folder, and launch it.
+
+> [!NOTE]
+> **Gatekeeper on first open:** Because Submersion is distributed outside the
+> Mac App Store, macOS Gatekeeper may block the first launch. If you see an
+> "app can't be opened" message, right-click (or Control-click) the app icon
+> and choose **Open**, then click **Open** in the dialog. You only need to do
+> this once.
+
+Submersion checks for updates automatically in the background using Sparkle.
+You can also trigger a check manually from the **Submersion** menu >
+**Check for Updates…** at any time.
+
+<!-- screenshot: images/installation/check-for-updates.png — desktop Check for Updates dialog -->
+
+## Windows
+
+Download the latest **installer** from
+**[GitHub Releases](https://github.com/submersion-app/submersion/releases)**
+(`Submersion-vX.Y.Z-Windows-Setup.exe`).
+
+Requires **Windows 10** or later (64-bit).
+
+Run the installer — it creates a Start Menu shortcut and registers an
+uninstaller in Add/Remove Programs. No manual extraction required.
+
+> [!NOTE]
+> **Windows SmartScreen:** Because the installer is not code-signed, Windows
+> SmartScreen may show an "unrecognized app" warning the first time you run it.
+> Click **More info**, then **Run anyway** to proceed.
+
+Submersion checks for updates automatically in the background using
+WinSparkle. You can also trigger a check from the window's system menu
+(**Alt+Space** > **Check for Updates...**) or from **Settings > About >
+Check for Updates**.
+
+## Linux
+
+Download the latest **tar.gz** archive from
+**[GitHub Releases](https://github.com/submersion-app/submersion/releases)**
+(`Submersion-vX.Y.Z-Linux.tar.gz`).
+
+Extract the archive and run the `submersion` executable inside the bundle
+folder. No system-wide installation is required, though you can add a launcher
+shortcut manually.
+
+> [!TIP]
+> If you get a "permission denied" error, make the binary executable first:
+> `chmod +x submersion`
+
+Submersion checks GitHub Releases for updates and shows a banner inside the
+app when a new version is available.
+
+## Keeping the app up to date
+
+How updates reach you depends on the platform:
+
+| Platform | Update mechanism |
 |----------|-----------------|
-| iOS | iOS 13+ |
-| Android | Android 7+ (API 24) |
-| macOS | macOS 11+ (Big Sur) |
-| Windows | Windows 10+ |
-| Linux | Modern desktop distro |
+| **iOS** | App Store handles updates automatically |
+| **Android** | Submersion checks GitHub Releases; a banner appears in-app when a new version is ready to download |
+| **macOS** | Sparkle checks on launch and every few hours; a dialog prompts you to install and restart |
+| **Windows** | WinSparkle checks on launch and every few hours; an installer runs automatically on restart |
+| **Linux** | Submersion checks GitHub Releases; a banner appears in-app when a new version is ready to download |
 
-### Development Requirements
+On all desktop platforms you can check immediately via **Settings > About >
+Check for Updates** (or the platform menu item on macOS and Windows). The
+automatic check runs with a short delay after launch so it does not slow
+startup.
 
-To build from source, you'll need:
+## Building from source
 
-- **Flutter SDK** 3.5.0 or later
-- **Dart SDK** 3.5.0 or later
-- **Xcode** (for iOS/macOS builds)
-- **Android Studio** (for Android builds)
-- **Visual Studio** with C++ tools (for Windows builds)
-
-## Install from Source
-
-### 1. Clone the Repository
+If you want to build Submersion yourself — to test a patch, contribute a
+fix, or audit the code — the full build instructions are in the
+**[repository README](https://github.com/submersion-app/submersion#getting-started)**
+and `CONTRIBUTING.md`. In short, you need Flutter 3.5 or later, then:
 
 ```bash
-git clone https://github.com/submersion-app/submersion.git
+git clone --recurse-submodules https://github.com/submersion-app/submersion.git
 cd submersion
-```text
-### 2. Install Dependencies
-
-```bash
-flutter pub get
-```dart
-### 3. Generate Code
-
-Submersion uses code generation for the database (Drift) and state management (Riverpod). Run:
-
-```bash
-dart run build_runner build --delete-conflicting-outputs
-```xml
-<div class="tip">
-<strong>Tip:</strong> During development, use <code>dart run build_runner watch</code> to automatically regenerate code when files change.
-</div>
-
-### 4. Run the App
-
-<!-- tabs:start -->
-
-#### **macOS**
-
-```bash
-flutter run -d macos
-```text
-#### **iOS Simulator**
-
-```bash
-flutter run -d ios
-```text
-For a physical iOS device:
-
-```bash
-open ios/Runner.xcworkspace
-# Configure signing in Xcode, then:
-flutter run -d ios
-```text
-#### **Android**
-
-```bash
-flutter run -d android
-```text
-#### **Windows**
-
-```bash
-flutter run -d windows
-```text
-#### **Linux**
-
-```bash
-flutter run -d linux
-```text
-<!-- tabs:end -->
-
-## Build for Release
-
-### iOS
-
-```bash
-flutter build ios --release
-```text
-Then archive and distribute via Xcode.
-
-### Android
-
-```bash
-# APK
-flutter build apk --release
-
-# App Bundle (for Play Store)
-flutter build appbundle --release
-```text
-### macOS
-
-```bash
-flutter build macos --release
-```text
-### Windows
-
-```bash
-flutter build windows --release
-```text
-### Linux
-
-```bash
-flutter build linux --release
-```text
-## Troubleshooting
-
-### Code Generation Fails
-
-If `build_runner` fails, try:
-
-```bash
-flutter clean
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
-```sql
-### iOS Signing Issues
-
-1. Open `ios/Runner.xcworkspace` in Xcode
-2. Select the Runner project
-3. Go to "Signing & Capabilities"
-4. Select your development team
-5. Ensure "Automatically manage signing" is checked
-
-### Android SDK Issues
-
-Make sure your Android SDK is properly configured:
-
-```bash
-flutter doctor
-```text
-Follow any recommendations to resolve issues.
-
-### Missing Platform Dependencies
-
-```bash
-# macOS
-xcode-select --install
-
-# Linux (Ubuntu/Debian)
-sudo apt-get install clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
-
-# Windows
-# Install Visual Studio with "Desktop development with C++"
+flutter run -d macos   # or: windows, linux, ios, android
 ```
 
-## Next Steps
+Build-from-source instructions are developer-focused and not needed for
+normal use.
 
-Once installed, proceed to [Your First Dive](First-Dive) to log your first dive entry.
+## See also
+
+- [First-Dive](First-Dive)
+- [Multi-Device-Sync](Multi-Device-Sync)
+- [Backup-and-Restore](Backup-and-Restore)
+- [Settings](Settings)
