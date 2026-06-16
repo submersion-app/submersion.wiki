@@ -1,107 +1,72 @@
-# Your First Dive
+# Your first dive
 
-Let's log your first dive in Submersion! This quick tutorial will get you familiar with the basics.
+Log your first dive in about five minutes. This page walks you through setting up your profile and recording a dive from scratch.
 
-## Step 1: Create Your Diver Profile
+## Create your diver profile
 
-When you first launch Submersion, you'll be asked to create a diver profile.
+When you open Submersion for the first time, you land on the welcome screen.
 
-1. Enter your **name**
-2. Optionally add your **email** and **phone**
-3. Tap **Create Profile**
+<!-- screenshot: images/first-dive/welcome.png — name-only welcome screen -->
 
-<div class="tip">
-<strong>Tip:</strong> You can add more details to your profile later, including emergency contacts, medical info, and insurance details.
-</div>
+> [!NOTE]
+> **Where to find it:** Submersion shows this screen automatically on first launch. It does not appear again once your profile exists.
 
-## Step 2: Open the Dive Log
+1. Enter your name in the **Your Name** field.
+2. Tap **Get Started**.
 
-After creating your profile, you'll land on the **Dives** tab - your main dive log.
+That is the only field required at this step. Your profile is created and Submersion takes you directly to your **Dives** list.
 
-Tap the **+ Log Dive** button (floating action button) to create a new dive.
+> [!TIP]
+> You can add emergency contact details, medical notes, and insurance information later under your diver profile. See [Diver Profile](Diver-Profile) for the full set of fields.
 
-## Step 3: Enter Basic Dive Info
+## Log your first dive
 
-The dive entry form has several sections. For your first dive, focus on the basics:
+From the Dives list, tap the **Log Dive** button (the floating button with a + icon at the bottom of the screen). A sheet appears with two options:
 
-### Required Fields
+- **Log Dive Manually** — opens the dive form so you can type in the details.
+- **Import from Computer** — connects to a dive computer via Bluetooth.
 
-| Field | What to Enter |
+Tap **Log Dive Manually** to open the dive form.
+
+<!-- screenshot: images/first-dive/new-dive-essentials.png — new dive form, essential fields -->
+
+### Fill in the essentials
+
+The form opens with the **The Dive** section expanded, which contains everything you need for a basic record.
+
+At the top of the section, tap any of the three hero fields to enter a value:
+
+| Field | What to enter |
 |-------|---------------|
-| **Date & Time** | When the dive started |
-| **Max Depth** | Your maximum depth (in meters or feet) |
-| **Duration** | Bottom time in minutes |
+| **Max Depth** | Deepest point of the dive, in your preferred unit (m or ft) |
+| **Bottom Time** | Dive duration in minutes |
+| **Avg Depth** | Average depth — optional but useful for gas calculations |
 
-### Recommended Fields
+Below the hero fields, fill in:
 
-| Field | Purpose |
-|-------|---------|
-| **Dive Site** | Select or create a site |
-| **Water Temperature** | For your records and stats |
-| **Visibility** | Excellent, Good, Moderate, Poor |
+- **Entry** — date and time you entered the water. Tap to open the date/time picker.
+- **Exit** — time you surfaced. Optional; Submersion can calculate bottom time from entry and exit when both are set.
+- **Site** — tap **Add site** to choose an existing site from your list or create a new one on the spot.
 
-## Step 4: Select or Create a Dive Site
+> [!TIP]
+> You do not need to fill every field before saving. A dive with just a date, max depth, and bottom time is a valid record. You can come back and fill in the rest later.
 
-Tap the **Dive Site** field to select a location:
+## Save the dive
 
-1. If you have no sites yet, tap **+ Add New Site**
-2. Enter the **site name** (e.g., "Blue Corner, Palau")
-3. Optionally set the **country** and **region**
-4. Tap **Save**
+When you are done entering the essentials, tap **Save** in the app bar. The dive appears in your Dives list.
 
-<div class="tip">
-<strong>Tip:</strong> You can also tap "Use My Location" to capture GPS coordinates from your current position.
-</div>
+## What to do next
 
-## Step 5: Add Tank Information
+Now that you have your first dive logged, explore what Submersion can do:
 
-Scroll down to the **Tanks** section:
+- [Logging Dives](Dive-Logging) — the full set of fields: gas, conditions, buddies, marine life, and more.
+- [Dive Sites](Dive-Sites) — manage your site library, including GPS coordinates and depth information.
+- [Equipment](Equipment) — build a gear inventory and attach equipment sets to dives.
+- [Dive Computer](Dive-Computer) — import dives and profile data directly from a Bluetooth-connected computer.
 
-1. Tap **Add Tank** (or edit the default tank)
-2. Set **volume** (e.g., 12L or 80 cu ft)
-3. Enter **start pressure** and **end pressure**
-4. If diving nitrox, adjust the **O2%** (default is 21% for air)
+## See also
 
-## Step 6: Add Notes (Optional)
-
-Scroll to the **Notes** section to add any observations:
-
-- Marine life you saw
-- Conditions you experienced
-- Memorable moments
-- Things to remember for next time
-
-## Step 7: Save Your Dive
-
-Tap **Save** in the top right corner.
-
-Your dive is now logged!
-
-## What's Next?
-
-Now that you've logged your first dive, explore these features:
-
-- **[Dive Logging](Dive-Logging)** - Learn about all the fields and features
-- **[Dive Sites](Dive-Sites)** - Build your site database
-- **[Equipment](Equipment)** - Start tracking your gear
-- **[Dive Computers](Dive-Computer)** - Download dives automatically
-
-## Quick Tips
-
-### Keyboard Shortcuts (Desktop)
-
-| Shortcut | Action |
-|----------|--------|
-| `Cmd/Ctrl + N` | New dive |
-| `Cmd/Ctrl + S` | Save |
-| `Cmd/Ctrl + F` | Search |
-
-### Multi-Diver Support
-
-If you share a device with another diver, you can create multiple profiles:
-
-1. Go to **Settings** > **Divers**
-2. Tap **+ Add Diver**
-3. Switch between profiles from the same menu
-
-Each diver has their own separate dive log, sites, and gear.
+- [Diver Profile](Diver-Profile)
+- [Dive Sites](Dive-Sites)
+- [Logging Dives](Dive-Logging)
+- [Dive Computer](Dive-Computer)
