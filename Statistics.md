@@ -1,221 +1,213 @@
-# Statistics & Analytics
+# Statistics and records
 
-Submersion provides eleven specialized dashboards for deep insights into your diving history.
+Submersion turns your logged dives into insight: a single Overview that
+summarises your whole diving career, ten focused dashboards for deeper analysis,
+and a Dive Records page for your personal bests. Everything is computed from the
+dives already in your log &mdash; there is nothing to configure.
 
-## Statistics Dashboard
+> [!NOTE]
+> **Where to find it:** Open the **Statistics** destination from the main
+> navigation rail (the bar chart icon). On a phone you land on the list of
+> dashboards; on a tablet or desktop you get a two-pane view with the Overview
+> beside the list. The trophy icon in the top bar opens **Dive Records**.
 
-The **Stats** tab is your analytics hub with multiple specialized pages.
+<!-- screenshot: images/statistics/overview.png — stats overview -->
 
-## Overview Stats
+## How statistics are scoped
 
-The main dashboard shows at-a-glance metrics:
+Statistics summarise **all the dives in your log** for the **active diver
+profile**. If you keep more than one diver profile (for example, a family
+member's dives in the same app), the numbers always reflect whichever profile is
+currently active &mdash; switch profiles to see a different set. See
+[Diver-Profile](Diver-Profile) for how profiles work.
 
-| Metric | Description |
-|--------|-------------|
-| **Total Dives** | Lifetime dive count |
-| **Total Bottom Time** | Cumulative dive time |
-| **Max Depth** | Deepest dive ever |
-| **Sites Visited** | Unique dive sites |
-| **Countries** | Countries dived in |
+Submersion does not offer date-range, site, or buddy filters on the statistics
+screens: each dashboard is a complete, lifetime view that updates automatically
+as you add, edit, import, or delete dives. To analyse a single trip or period,
+use the [Trips](Trips) view or the filters on your [Dashboard](Dashboard) and
+dive list instead.
 
-## Specialized Dashboards
+> [!TIP]
+> Statistics need data to work with. The more fields you fill in when
+> [logging a dive](Dive-Logging) &mdash; depth, time, water temperature,
+> visibility, gas, buddies, equipment &mdash; the more of these dashboards come
+> to life. Empty sections simply mean that detail has not been logged yet.
 
-### Personal Records
+## Overview
 
-Your diving achievements:
+The **Overview** is the first item in the Statistics list and the default pane on
+larger screens. It gives you the whole picture at a glance, in four parts.
 
-| Record | What It Tracks |
-|--------|----------------|
-| **Deepest Dive** | Maximum depth reached |
-| **Longest Dive** | Longest bottom time |
-| **Coldest Dive** | Lowest water temperature |
-| **Warmest Dive** | Highest water temperature |
-| **First Dive** | Your earliest logged dive |
-| **Most Recent** | Your latest dive |
+### Career totals
 
-### Gas Statistics
+A grid of headline numbers for your diving career:
 
-Analyze your gas consumption:
+| Metric | What it shows |
+|--------|---------------|
+| **Total Dives** | Your lifetime dive count |
+| **Total Time** | Cumulative underwater time, shown as hours and minutes |
+| **Max Depth** | The deepest you have ever been |
+| **Avg Depth** | Your average maximum depth across all dives |
+| **Dives / Month** and **Dives / Year** | Lifetime averages of how often you dive |
+| **Sites Visited** | Number of distinct [dive sites](Dive-Sites) |
+| **Avg Water Temp** | Your average logged water temperature |
 
-| Metric | Description |
-|--------|-------------|
-| **Average SAC** | Surface Air Consumption (L/min) |
-| **Best SAC** | Your most efficient dive |
-| **SAC Trend** | How your consumption changes over time |
-| **Gas Mix Usage** | Breakdown of air vs nitrox vs trimix |
-| **Tank Usage** | Most-used tank configurations |
+If you have recorded prior experience on your [Diver-Profile](Diver-Profile)
+&mdash; dives and time accumulated before you started using Submersion &mdash;
+the **Total Dives** and **Total Time** cards add those in and show the split
+beneath, for example *"120 logged + 380 prior"*. A **Diving since** line appears
+when you have set a start year.
+
+> [!TIP]
+> The career totals are the only place where your pre-Submersion dive history
+> appears in statistics. Enter your prior dive count, prior time, and the year
+> you started on the [Diver-Profile](Diver-Profile) page so your totals reflect
+> your real experience, not just what you have logged in the app.
+
+### Personal records, most visited sites, and distributions
+
+Below the totals, the Overview folds in three more sections:
+
+- **Personal Records** &mdash; a compact summary of your deepest, longest,
+  coldest, and warmest dives. Tap any row to jump straight to that dive. (The
+  full list, including shallowest dive and milestones, lives on the
+  [Dive Records](#dive-records) page.)
+- **Most Visited Sites** &mdash; your top five [dive sites](Dive-Sites) by number
+  of dives, each linking to the site.
+- **Distributions** &mdash; two pie charts: one breaking your dives down by
+  **depth range**, the other by **dive type** (recreational, training, deco, and
+  so on).
+
+## The analytics dashboards
+
+Beyond the Overview, Submersion provides **nine focused dashboards**. On a phone,
+tap one to open it full screen; on a tablet or desktop, select it from the list
+to show it in the detail pane. Each dashboard is built from titled cards (most
+with a short explanatory subtitle), and most cards are interactive charts &mdash;
+tap a point or bar to read its value.
+
+| Dashboard | Focus | What you will find |
+|-----------|-------|--------------------|
+| **Air Consumption** | SAC rates and gas mixes | SAC trend over time, gas-mix breakdown, SAC by tank role, and SAC records |
+| **Progression** | Depth and time trends | Depth progression, bottom-time trend, dives per year, and cumulative dive count |
+| **Conditions** | Visibility and temperature | Visibility breakdown, water-type split, entry method, and water temperature by month |
+| **Social** | Buddies and dive centers | Solo vs buddy dives, top buddies, and top dive centers |
+| **Geographic** | Countries and regions | Dives per country, per region, and per trip |
+| **Marine Life** | Species sightings | Species spotted, most-common species, and best sites for marine life |
+| **Time Patterns** | When you dive | Day of week, time of day, seasonal (by month), and surface interval statistics |
+| **Equipment** | Gear usage and weight | Most-used gear and your weight trend over time |
+| **Profile Analysis** | Ascent rates and deco | Average ascent/descent rates, time at depth ranges, and decompression-dive rate |
+
+> [!NOTE]
+> **SAC** stands for *surface air consumption* &mdash; how fast you breathe your
+> gas, normalised to the surface, so dives at different depths can be compared.
+> Lower is more efficient. See the [Glossary](Glossary) for this and other terms.
+
+### Air Consumption
+
+Four cards analyse how you breathe your gas:
+
+- **SAC trend** &mdash; your surface air consumption over time, so you can watch
+  it settle as you gain experience.
+- **Gas mix** &mdash; how your dives split across air, nitrox, and other mixes.
+- **SAC by tank role** &mdash; average consumption broken out by the role a
+  cylinder played (back gas, stage, deco, bailout, sidemount, pony, diluent, and
+  so on), which matters for technical and multi-cylinder dives.
+- **SAC records** &mdash; your **Best SAC Rate** (most efficient) and **Highest
+  SAC Rate**, each linked to the dive it came from.
+
+<!-- screenshot: images/statistics/gas-sac.png — gas/SAC dashboard -->
 
 ### Progression
 
-Track your improvement over time:
-
-- **Dives per Year** - Annual dive counts
-- **Depth Progression** - How your max depths increase
-- **Duration Trends** - Average dive length over time
-- **Certification Milestones** - When you earned each cert
+Charts that track how your diving develops: **depth progression** and
+**bottom-time trend** plot those values across your dives, **dives per year**
+shows your annual activity, and **cumulative dive count** traces your total dives
+climbing over time.
 
 ### Conditions
 
-Analyze diving conditions:
-
-| Condition | Breakdown |
-|-----------|-----------|
-| **Visibility** | Excellent, Good, Moderate, Poor |
-| **Water Type** | Salt, Fresh, Brackish |
-| **Water Temp** | Temperature distribution |
-| **Currents** | Current strength frequency |
-| **Entry Method** | Shore vs boat vs other |
+How the water has treated you: a **visibility** breakdown, a **water-type** split
+(salt, fresh, brackish), an **entry method** breakdown (shore, boat, and others),
+and **water temperature by month** charting minimum, average, and maximum across
+the year.
 
 ### Social
 
-Your diving community stats:
-
-| Metric | Description |
-|--------|-------------|
-| **Top Buddies** | Most frequent dive partners |
-| **Dives per Buddy** | Breakdown by buddy |
-| **Solo Dives** | Dives without a buddy |
-| **Instructor Dives** | Training dives count |
-| **Dive Centers** | Operators you've dived with |
+Your diving community: **solo vs buddy** dives, your **top buddies** ranked by
+shared dives, and the **dive centers** you have dived with most. See
+[Buddies-and-Dive-Centers](Buddies-and-Dive-Centers) for how these are recorded.
 
 ### Geographic
 
-Where you've been diving:
-
-| View | Shows |
-|------|-------|
-| **World Map** | Countries highlighted |
-| **Country Breakdown** | Dives per country |
-| **Region Breakdown** | Dives per region |
-| **Top Sites** | Most-dived locations |
+Where you have been diving, as ranked lists: **dives per country**, **dives per
+region**, and **dives per trip**. Pair this with [Trips](Trips) and
+[Dive-Sites](Dive-Sites) for the full travel picture.
 
 ### Marine Life
 
-Species sighting statistics:
-
-| Metric | Description |
-|--------|-------------|
-| **Species Seen** | Total unique species |
-| **Top Sightings** | Most frequently seen |
-| **Category Breakdown** | Fish, sharks, mammals, etc. |
-| **Rare Sightings** | Species seen only once |
+What you have seen underwater: a **species spotted** count, your **most-common**
+species ranked by sightings, and the **best sites for marine life** ranked by how
+many different species you logged there. See
+[Marine-Life-and-Photos](Marine-Life-and-Photos) for logging sightings.
 
 ### Time Patterns
 
-When you dive:
-
-| Pattern | Analysis |
-|---------|----------|
-| **Month** | Seasonal diving patterns |
-| **Day of Week** | Weekday vs weekend |
-| **Time of Day** | Morning vs afternoon |
-| **Year Trend** | Activity by year |
+When you tend to dive: by **day of week**, by **time of day**, **seasonally** (by
+month), plus **surface interval statistics** (your average, minimum, and maximum
+surface intervals between dives).
 
 ### Equipment
 
-Gear usage statistics:
-
-| Metric | Description |
-|--------|-------------|
-| **Most Used Gear** | Items used most frequently |
-| **Equipment by Type** | Usage per category |
-| **Service History** | Maintenance timeline |
-| **Gear Age** | Time since purchase |
+How you use your gear: your **most-used gear** ranked by dives, and your **weight
+trend** &mdash; how much weight you carry over time, useful for dialling in
+buoyancy. See [Equipment](Equipment) for managing your kit.
 
 ### Profile Analysis
 
-Aggregate profile data:
+Aggregate insight from your [dive profiles](Dive-Profiles): average
+**ascent and descent rates**, **time at depth ranges**, and your
+**decompression-dive rate** (the share of dives that incurred deco stops).
 
-| Analysis | Description |
-|----------|-------------|
-| **Depth Distribution** | Histogram of max depths |
-| **Duration Distribution** | Histogram of dive times |
-| **Ascent Rates** | Average ascent behavior |
-| **Deco Dives** | Percentage requiring deco |
-| **O2 Exposure** | CNS% and OTU patterns |
+> [!TIP]
+> Profile Analysis and Air Consumption are the dashboards that benefit most from
+> a recording [dive computer](Dive-Computer). Detailed depth samples sharpen the
+> ascent-rate, time-at-depth, and SAC figures far beyond what hand-entered
+> averages can give.
 
-## Charts & Visualization
+## Dive Records
 
-### Interactive Charts
+Tap the **trophy icon** in the Statistics top bar (or open the **Dive Records**
+page) to see your personal bests, each as a card you can tap to open the dive.
 
-All charts support:
+Records cover:
 
-- **Tap** - View data point details
-- **Pinch** - Zoom in/out
-- **Drag** - Pan across data
-- **Legend** - Toggle data series
+| Record | The dive with the&hellip; |
+|--------|---------------------------|
+| **Deepest Dive** | greatest maximum depth |
+| **Shallowest Dive** | smallest maximum depth |
+| **Longest Dive** | longest runtime, shown in minutes |
+| **Coldest Dive** | lowest water temperature |
+| **Warmest Dive** | highest water temperature |
 
-### Chart Types
+Beneath the records, a **Milestones** section highlights your **First Dive** and
+your **Most Recent Dive**.
 
-| Type | Used For |
-|------|----------|
-| **Line** | Trends over time |
-| **Bar** | Comparisons |
-| **Pie** | Proportions |
-| **Histogram** | Distributions |
-| **Heat Map** | Time patterns |
+<!-- screenshot: images/statistics/records.png — personal records -->
 
-## Filtering Stats
+Each card shows the dive site, the date, and the dive number where available, and
+opens that dive when tapped. If you have not logged enough detail yet, Submersion
+shows a friendly *"No Records Yet"* placeholder rather than empty cards &mdash;
+the records fill in as you log dives.
 
-### Date Range
+> [!TIP]
+> Records and statistics refresh automatically, but if a freshly imported or
+> edited dive has not appeared, use the refresh button in the top bar of the Dive
+> Records page to recompute on the spot.
 
-Filter statistics by:
+## See also
 
-- **All Time** - Complete history
-- **This Year** - Current year
-- **Last 12 Months** - Rolling year
-- **Custom Range** - Any date range
-
-### Other Filters
-
-Combine filters for specific analysis:
-
-- By dive site
-- By dive type
-- By buddy
-- By equipment
-
-## Exporting Stats
-
-### PDF Report
-
-Generate a printable statistics report:
-
-1. Go to Stats > **Export**
-2. Select **PDF Report**
-3. Choose date range
-4. Download PDF
-
-### Data Export
-
-Export raw data for external analysis:
-
-1. Go to Stats > **Export**
-2. Select **CSV Data**
-3. Choose what to include
-4. Download CSV
-
-## Tips for Using Statistics
-
-### Regular Review
-
-- Check stats monthly to track progress
-- Compare year-over-year trends
-- Set goals based on historical data
-
-### Data Quality
-
-Good statistics require good data:
-
-- Log dives promptly and accurately
-- Include all relevant fields
-- Use consistent terminology
-
-### Insights
-
-Use stats to:
-
-- Identify favorite conditions
-- Plan future trips
-- Track safety metrics (ascent rates)
-- Monitor equipment usage
+- [Dashboard](Dashboard) &mdash; your day-to-day home view and recent dives
+- [Diver-Profile](Diver-Profile) &mdash; set prior experience so career totals are complete
+- [Dive-Profiles](Dive-Profiles) &mdash; the depth data behind Profile Analysis
+- [Glossary](Glossary) &mdash; SAC, deco, and other terms defined
