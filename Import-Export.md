@@ -1,305 +1,223 @@
 # Import & Export
 
-Move your dive data in and out of Submersion using industry-standard formats.
-
-## Supported Formats
-
-| Format | Import | Export | Description |
-|--------|--------|--------|-------------|
-| **UDDF** | Yes | Yes | Universal Dive Data Format |
-| **CSV** | Yes | Yes | Spreadsheet format |
-| **Garmin FIT** | Yes | No | Garmin dive activity files |
-| **Subsurface XML** | Yes | No | Subsurface native format |
-| **HealthKit** | Yes | No | Apple Watch dive workouts (iOS only) |
-| **PDF** | No | Yes | Printable logbook |
-| **SQLite** | Yes | Yes | Full database backup |
-
-## UDDF (Universal Dive Data Format)
-
-UDDF is the industry standard for dive data exchange, used by most dive logging software.
-
-### Importing UDDF
-
-1. Go to **Settings** > **Import/Export**
-2. Tap **Import**
-3. Select **UDDF File**
-4. Choose the `.uddf` file
-5. Review imported dives
-6. Confirm import
-
-<div class="tip">
-<strong>What's Imported:</strong> Dives, profiles, sites, tanks, equipment references, and buddies.
-</div>
-
-### Exporting UDDF
-
-1. Go to **Settings** > **Import/Export**
-2. Tap **Export**
-3. Select **UDDF Format**
-4. Choose date range (or all dives)
-5. Select destination
-6. File saved as `.uddf`
-
-### UDDF Compatibility
-
-Submersion supports UDDF 3.2, compatible with:
-
-- Subsurface
-- MacDive
-- DiveLog
-- Most dive computer software
-
-## CSV Import/Export
-
-### CSV Import
-
-For spreadsheet data or other sources:
-
-1. Go to **Settings** > **Import/Export**
-2. Tap **Import**
-3. Select **CSV File**
-4. Choose the `.csv` file
-5. **Map columns** to Submersion fields
-6. Review mapping
-7. Import
-
-#### Column Mapping
-
-The import wizard shows your CSV headers and lets you match them:
-
-| Your Column | Maps To |
-|-------------|---------|
-| "Date" | Dive Date |
-| "Max Depth (m)" | Max Depth |
-| "Duration (min)" | Duration |
-| "Location" | Site Name |
-| ... | ... |
-
-<div class="tip">
-<strong>Tip:</strong> Save column mappings for repeated imports from the same source.
-</div>
-
-### CSV Export
-
-Export dives to a spreadsheet:
-
-1. Go to **Settings** > **Import/Export**
-2. Tap **Export**
-3. Select **CSV Format**
-4. Choose which fields to include
-5. Select date range
-6. Export
-
-Exported CSV includes:
-
-- All standard dive fields
-- Tank information
-- Site details
-- Equipment links
-
-## PDF Export
-
-Create printable logbook pages:
-
-### Full Logbook
-
-1. Go to **Settings** > **Import/Export**
-2. Tap **Export**
-3. Select **PDF Logbook**
-4. Choose date range
-5. Select style/template
-6. Generate PDF
-
-### Single Dive
-
-From any dive detail page:
-
-1. Tap the **share icon**
-2. Select **Export as PDF**
-3. Share or save the PDF
-
-### PDF Contents
-
-Each dive page includes:
-
-- Dive header (number, date, site)
-- Dive profile graph
-- Key statistics
-- Conditions
-- Notes
-- Equipment used
-
-## Database Backup
-
-### Creating a Backup
-
-Full database backup for safety:
-
-1. Go to **Settings** > **Import/Export**
-2. Tap **Backup**
-3. Choose destination
-4. Backup saved as `.sqlite` file
-
-<div class="warning">
-<strong>Important:</strong> Create regular backups, especially before major updates or device changes.
-</div>
-
-### Restoring from Backup
-
-1. Go to **Settings** > **Import/Export**
-2. Tap **Restore**
-3. Select backup file
-4. Confirm restoration
-
-<div class="warning">
-<strong>Warning:</strong> Restoring replaces ALL current data. Create a backup first if you have new data.
-</div>
-
-## Cloud Sync vs Backup
-
-Cloud Sync keeps devices in sync using an app-managed JSON file stored in your
-cloud provider. It is not a replacement for backups:
-
-- **Cloud Sync** keeps multiple devices aligned.
-- **Backups** are point-in-time snapshots you can restore later.
-
-Use backups before major changes or when moving between devices.
-
-## Importing from Other Apps
-
-### From Subsurface
-
-1. In Subsurface: **File** > **Export** > **UDDF**
-2. Transfer file to your device
-3. Import UDDF in Submersion
-
-### From MacDive
-
-1. In MacDive: **File** > **Export** > **UDDF**
-2. Import UDDF in Submersion
-
-### From Dive Computer Software
-
-Most manufacturers support UDDF export:
-
-- **Shearwater Cloud** - Export UDDF
-- **Suunto DM5** - Export UDDF
-- **Mares Dive Organizer** - Export UDDF
-
-### From Spreadsheets
-
-If you have dives in Excel/Google Sheets:
-
-1. Save as CSV
-2. Use CSV import with column mapping
-
-## Duplicate Handling
-
-When importing, Submersion detects duplicates:
-
-### Detection Criteria
-
-Dives are considered duplicates if they match:
-
-- Date/time (within 5 minutes)
-- Max depth (within 1m)
-- Duration (within 2 minutes)
-
-### Duplicate Options
-
-When duplicates are found:
-
-- **Skip** - Don't import duplicates
-- **Replace** - Overwrite existing
-- **Import Anyway** - Create duplicates
-
-## Export Tips
-
-### Regular Backups
-
-- Schedule weekly backups
-- Store in multiple locations
-- Test restore occasionally
-
-### Before Major Changes
-
-Always backup before:
-
-- Device migration
-- App updates
-- Bulk imports
-
-### Sharing Dives
-
-To share individual dives:
-
-1. Open dive detail
-2. Tap share icon
-3. Choose format (PDF for non-divers, UDDF for divers)
-
-## HealthKit / Apple Watch Import
-
-On iOS, Submersion can import dive data recorded by Apple Watch directly from HealthKit. The app fetches underwater diving workouts along with associated heart rate data.
-
-### Importing from HealthKit
-
-1. Go to **Transfer** > **Apple Watch**
-2. Grant HealthKit read permissions when prompted
-3. Select a date range to search for dives
-4. Review the list of discovered dive workouts
-5. Choose which dives to import
-6. Handle any duplicates (skip or import)
-7. Confirm import
-
-Imported data includes start/end times, heart rate samples, and GPS coordinates when available. Depth and temperature depend on the watch model and sensor capabilities.
-
-## Garmin FIT File Import
-
-Garmin dive computers (Descent series) store dive activities in the FIT binary format. Submersion can parse these files to extract dive profiles, depth, temperature, heart rate, and GPS data.
-
-### Importing FIT Files
-
-1. Go to **Transfer** > **Garmin FIT Import**
-2. Tap **Select FIT Files** and choose one or more `.fit` files
-3. The parser filters for dive activities and skips non-dive files automatically
-4. Review parsed dives and handle duplicates
-5. Confirm import
-
-Each imported dive receives a unique source ID based on the device serial number and start time, which prevents duplicate imports.
-
-## Universal Import
-
-The universal import wizard provides a single entry point for importing from many formats and applications. It auto-detects the file format and source application, then guides you through a six-step process.
-
-### Supported Formats
-
-The universal import wizard currently supports CSV, UDDF, Subsurface XML, and Garmin FIT files. Additional formats (Suunto SML/DM5, Shearwater Cloud, DAN DL7, and others) are planned.
-
-### Using Universal Import
-
-1. Go to **Transfer** > **Import from File**
-2. Select a file -- the format and source application are detected automatically
-3. Confirm or override the detected source
-4. For CSV files, map your columns to Submersion fields
-5. Review and select which entities (dives, sites, buddies, etc.) to import
-6. Wait for import to complete
-7. Review the summary of imported items
-
-## Troubleshooting
-
-### Import Fails
-
-- Check file isn't corrupted
-- Verify format matches selection
-- Check file permissions
-
-### Missing Data
-
-- Some fields may not map between apps
-- Profile data requires UDDF format
-- Check column mapping for CSV
-
-### Encoding Issues
-
-- Ensure CSV is UTF-8 encoded
-- Special characters may need attention
+Bring your dives in from other apps and dive computers, and take your whole log
+back out in open, portable formats. In the app, this lives under **Transfer**.
+
+> [!NOTE]
+> **Where to find it:** Open **Transfer** from the navigation rail. It has three
+> sections — **Import**, **Export**, and **Dive Computers**. This page covers
+> Import and Export; downloading directly from a dive computer is covered in
+> [Dive Computer](Dive-Computer).
+
+Submersion is built so your data is never locked in. Everything you log can be
+exported to formats that other dive software, spreadsheets, and Google Earth can
+read, and dives from most popular apps and computers can be brought in.
+
+<!-- screenshot: images/import-export/import-wizard.png — import wizard -->
+
+## Importing
+
+All file imports go through a single **import wizard**. You point it at a file,
+it figures out what the file is, and it walks you through bringing the data in.
+Open it from **Transfer → Import → File Import**.
+
+### How the wizard works
+
+The wizard is the same regardless of which format you give it. It moves through a
+short series of steps:
+
+1. **Select file** — Choose the file to import. Submersion inspects the file's
+   *contents* (not just its extension) to detect the format and the app it came
+   from.
+2. **Confirm source** — The wizard shows what it detected, for example
+   "Subsurface (XML)" or "Shearwater Cloud database." If it guessed wrong, expand
+   **Not right? Select the correct source** and pick the right one.
+3. **Map fields** — For CSV files only, match the columns in your file to
+   Submersion's fields (see [CSV files](#csv-files-with-field-mapping) below).
+   Other formats skip this step automatically.
+4. **Review** — See exactly what will be imported, grouped by type (dives, sites,
+   buddies, and so on). Deselect anything you do not want, resolve any
+   [duplicates](#duplicate-handling), and add [tags](#import-tags).
+5. **Import** — Submersion writes the selected items into your log.
+6. **Done** — A summary shows what was imported, with a shortcut to view the new
+   dives.
+
+> [!TIP]
+> You can import far more than dives. A single file can also carry dive sites,
+> trips, buddies, dive centers, equipment, certifications, courses, tags, and
+> custom dive types — and you choose what to bring in at the Review step.
+
+### Supported import formats
+
+Submersion reads the following formats. The wizard recognises each one
+automatically; you only need to override the source if detection is uncertain.
+
+| Format | Typical source | Notes |
+|--------|----------------|-------|
+| **UDDF** | Most dive software (Suunto DM5, Scubapro LogTRAK, and others export it) | Universal Dive Data Format — the open standard for dive-data exchange. Carries dives, profiles, sites, buddies, and more. |
+| **Subsurface XML** | Subsurface | Subsurface's native `.ssrf` / XML log. A companion CSV of sample data can be added during import. |
+| **CSV** | Spreadsheets, and exports from many apps | Comma-separated values, with column mapping. See [CSV files](#csv-files-with-field-mapping). |
+| **Garmin FIT** | Garmin Descent dive computers and Garmin Connect | The binary `.fit` activity file. Contains dive data only; non-dive activities are ignored. |
+| **Shearwater Cloud** | Shearwater Cloud desktop app | The app's `.db` database file. Imports dives and their sites. |
+| **MacDive (XML)** | MacDive | MacDive's native XML log export. |
+| **MacDive (SQLite)** | MacDive | MacDive's SQLite database, read directly. |
+
+In addition, you can import without a file by downloading directly from a
+**dive computer** over Bluetooth or USB, or — on iOS — from **Apple Watch** via
+Apple Health. Both run through the same wizard. See [Dive Computer](Dive-Computer).
+
+> [!NOTE]
+> Some formats are recognised but not yet readable, including **Diving Log XML**,
+> **Suunto SML**, **Suunto DM5**, **Scubapro**, and **DAN DL7**. If you import one
+> of these, the wizard tells you and suggests exporting from that app as **UDDF**
+> or **CSV** instead, which Submersion does read. Support for more native formats
+> is planned.
+
+### CSV files with field mapping
+
+CSV is the catch-all for spreadsheets and for apps that have no other export.
+Because every app lays out its columns differently, the wizard adds a **Map
+fields** step where you tell Submersion which column means what — for example,
+that your "Max. Depth" column is the maximum depth and "Bottom Time" is the
+duration.
+
+Submersion already knows the column layouts of several common apps (including
+Subsurface, MacDive, Diving Log, DiveMate, Garmin Connect, Shearwater, and SSI
+MyDiveGuide). When it recognises one, the mapping is filled in for you and you
+can go straight to Review. For an unrecognised layout, map the columns yourself.
+
+> [!TIP]
+> Save a mapping you have set up by hand as a **preset**, and the wizard reuses it
+> automatically the next time you import a file with the same columns.
+
+### Drag-and-drop and sharing
+
+You do not have to open the wizard first.
+
+- **On desktop**, drag a supported file anywhere onto the Submersion window. A
+  **Drop to Import** overlay appears; release the file and the wizard opens with
+  it already loaded.
+- **On mobile**, use your device's **Share** sheet from another app (or a file
+  manager) and choose Submersion as the destination.
+
+Either way, Submersion detects the format and jumps straight to the Confirm
+source step. If the file is not a type Submersion can read, it says so; if an
+import is already in progress, finish that one first.
+
+### Duplicate handling
+
+Before anything is written, the wizard compares incoming data against what is
+already in your log and flags likely duplicates so you never import the same dive
+twice by accident.
+
+- **Dives** are matched first by a hidden source identifier — so re-importing the
+  *same* dive from a different format (say, MacDive SQLite and later UDDF)
+  recognises it as one dive. Failing that, dives are matched by how closely their
+  date and time, maximum depth, and duration line up.
+- **Sites** match by name, or by being within about 100 metres of an existing
+  site's coordinates.
+- **Buddies, dive centers, trips, tags, and dive types** match by name;
+  **equipment** and **certifications** match by name together with their type or
+  agency.
+
+For each flagged dive you choose how to resolve it:
+
+| Choice | What it does |
+|--------|--------------|
+| **Skip** | Leave the existing dive untouched and do not import the incoming one. This is the default for matched dives. |
+| **Import as new** | Add the incoming dive as a separate, brand-new entry. |
+| **Consolidate** | Attach the incoming data to the matched dive as an additional dive-computer reading, rather than creating a second dive. |
+
+Items that are *not* duplicates start out selected; clear the checkbox on
+anything you would rather leave out.
+
+### Import tags
+
+At the Review step you can apply one or more **tags** to everything in the import,
+which makes a batch easy to find — or undo — later. Submersion suggests a default
+tag based on the file name and today's date (for example,
+`my-log.csv Import 2026-06-15`). Type to add your own tags; existing tags
+autocomplete, and a new name creates a new tag.
+
+> [!TIP]
+> Tag a big import with something memorable before you run it. If the result is
+> not what you expected, filtering the dive list by that tag makes the whole batch
+> easy to review and remove.
+
+### Re-importing all dives from a computer
+
+When you download from a dive computer, Submersion normally fetches only dives it
+has not seen before. If you deleted a dive by mistake, or an earlier download was
+interrupted, open that computer under **Transfer → Dive Computers**, choose
+**Re-import all dives**, and confirm. Submersion pulls *every* dive off the device
+and routes them through the same Review step, where each dive already in your log
+is flagged as a duplicate for you to **Skip**, **Import as new**, or
+**Consolidate**. Nothing is duplicated unless you say so. This applies to dive
+computers only — re-running a file or Apple Watch import already produces the full
+set.
+
+<!-- screenshot: images/import-export/export-options.png — export format options -->
+
+## Exporting
+
+Export lives at **Transfer → Export**. Pick a format and Submersion offers two
+ways to deliver the result:
+
+- **Share** — Send it via email, messages, or any other app through your device's
+  share sheet.
+- **Save to file** — Choose where to save it on your device.
+
+### Supported export formats
+
+| Format | Best for | What it contains |
+|--------|----------|------------------|
+| **PDF logbook** | Printing, or sharing with non-divers | A formatted logbook you can style with a template (see below). |
+| **UDDF** | Moving your data to other dive software | The open Universal Dive Data Format. Export the dives you choose, or your entire library — dives, profiles, sites, buddies, equipment, certifications, trips, and more. |
+| **CSV** | Spreadsheets | A comma-separated file. Choose **Dives**, **Sites**, or **Equipment**. |
+| **Excel workbook** | A single spreadsheet with everything | An `.xlsx` workbook with four sheets: Dives, Sites, Equipment, and Statistics. |
+| **Google Earth (KML)** | Seeing where you have dived | A `.kml` file that plots your dive sites on the 3D globe in Google Earth. Sites without coordinates are skipped. |
+
+> [!NOTE]
+> Exports use your current unit and date-format preferences from
+> [Settings](Settings), so depths, temperatures, pressures, and dates come out the
+> way you read them in the app.
+
+### PDF logbook templates
+
+Choosing **PDF Logbook** opens an options sheet before the export runs. You can
+pick:
+
+- **Template** — **Simple**, **Detailed**, **Professional**, **PADI style**, or
+  **NAUI style**. Each lays the page out differently, from a compact table to a
+  full per-dive page.
+- **Page size** — **A4** or **Letter**.
+- **Include certification cards** — On templates that support it, append images of
+  your certification cards.
+
+You can also export a single dive as a PDF from its own detail page, and a trip as
+its own PDF logbook from the trip page.
+
+## Import & export vs. backup and sync
+
+These three features look similar but do different jobs — keep them straight:
+
+- **Import & export** moves dives between Submersion and *other* software using
+  open formats. Use it to migrate in from another app, or to hand your data to a
+  tool Submersion does not talk to directly.
+- **Backup & restore** takes a complete, point-in-time snapshot of your entire
+  database that you can restore later. Make one before a big import or a device
+  change. See [Backup & Restore](Backup-and-Restore).
+- **Multi-device sync** keeps several devices showing the same library
+  automatically. It is not a backup. See [Multi-Device Sync](Multi-Device-Sync).
+
+> [!TIP]
+> Exporting a full **UDDF** file is also a handy portable archive of your log —
+> but for a true safety net that restores Submersion exactly as it was, use
+> **Backup & Restore**.
+
+## See also
+
+- [Dive Computer](Dive-Computer) — download dives over Bluetooth, USB, or Apple Watch
+- [Backup & Restore](Backup-and-Restore) — full database snapshots
+- [Multi-Device Sync](Multi-Device-Sync) — keep devices in step
+- [Settings](Settings) — units, date format, and import defaults
