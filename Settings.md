@@ -1,254 +1,268 @@
 # Settings
 
-Customize Submersion to match your preferences and diving style.
+Settings is where you tune Submersion to match how you dive: the units you read,
+the decompression model defaults, how screens look, and where your data lives.
 
-## Accessing Settings
+> [!NOTE]
+> **Where to find it:** Open **Settings** from the navigation rail (or the **More**
+> menu on a phone). The page is organized into labelled sections — Units,
+> Decompression, Appearance, Notifications, Manage, Data, Diver Profile, and About.
 
-Tap the **Settings** tab (gear icon) in the navigation bar.
+Almost everything here is stored **per diver**. Each diver profile keeps its own
+units, decompression defaults, theme, and layout, so switching the active diver
+switches the whole look and feel with it. The handful of genuinely device-level
+items (cloud-sync credentials, the database storage location, debug mode) are
+called out where they appear.
 
-## Units
+<!-- screenshot: images/settings/settings-home.png — settings home -->
 
-Configure your preferred measurement units:
+## Units & formats
 
-| Setting | Options |
-|---------|---------|
-| **Depth** | Meters, Feet |
-| **Temperature** | Celsius, Fahrenheit |
-| **Pressure** | Bar, PSI |
-| **Volume** | Liters, Cubic Feet |
-| **Weight** | Kilograms, Pounds |
-| **SAC** | L/min, cu ft/min |
+Sets how every measurement and timestamp in the app is displayed. Changing a unit
+is purely a display choice — your dives are stored in metric internally, so you can
+switch back and forth without altering any data.
 
-<div class="tip">
-<strong>Tip:</strong> Units are stored per-diver, so each profile can have different preferences.
-</div>
+A **Quick Select** control at the top applies a whole system at once — **Metric**,
+**Imperial**, or **Custom** (mix individual units freely). The individual units are:
+
+| Setting | Options | Default |
+|---------|---------|---------|
+| **Depth** | Meters, Feet | Meters |
+| **Temperature** | Celsius, Fahrenheit | Celsius |
+| **Pressure** | Bar, PSI | Bar |
+| **Volume** | Liters, Cubic Feet | Liters |
+| **Weight** | Kilograms, Pounds | Kilograms |
+| **Altitude** | Meters, Feet | Meters |
+| **SAC rate** | Volume per minute (L/min, ft³/min), Pressure per minute (bar/min, psi/min) | Volume per minute |
+
+Below the units, **Time & date format** sets the clock and calendar style:
+
+| Setting | Options | Default |
+|---------|---------|---------|
+| **Time format** | 12-hour, 24-hour | 12-hour |
+| **Date format** | Several presets (for example `Jan 5 2026`, `5 Jan 2026`, `2026-01-05`) | `Jan 5 2026` |
+
+> [!TIP]
+> Picking **Metric** or **Imperial** in Quick Select sets every unit in one tap.
+> Reach for **Custom** only when you want a blend — say, depth in metres but
+> pressure in psi.
+
+<!-- screenshot: images/settings/units.png — units settings -->
+
+## Decompression
+
+Controls the defaults for Submersion's built-in Bühlmann ZH-L16C decompression
+model and how computer-reported figures are treated. These are starting points for
+new dives and for on-demand recalculation; they do not retroactively rewrite a
+logged profile.
+
+### Gradient factors
+
+Tap **Current settings** to open the gradient-factor picker. Choose a quick preset
+or set your own with the **GF Low** and **GF High** sliders (each adjustable from
+15 to 100):
+
+| Preset | GF Low / High | Character |
+|--------|---------------|-----------|
+| **High** | 50/75 | Most conservative — longer, deeper stops |
+| **Medium** | 50/85 | Balanced |
+| **Low** | 50/95 | Least conservative — shorter stops |
+| **Custom** | Your values | Set both sliders by hand |
+
+> [!NOTE]
+> A lower GF is *more* conservative. New profiles you calculate use a default of
+> **GF 30/70** until you change it here.
+
+### Data source preferences
+
+When a dive computer records its own decompression figures, you can choose whether
+Submersion shows those or its own calculated values. Each metric has an independent
+selector — **Calculated** or **Dive Computer**:
+
+| Source | Applies to |
+|--------|-----------|
+| **NDL source** | No-decompression limit |
+| **Ceiling source** | Decompression ceiling |
+| **TTS source** | Time to surface |
+| **CNS source** | Central-nervous-system oxygen toxicity |
+
+When a metric is set to **Dive Computer**, Submersion uses the computer's data
+where it exists and falls back to its own calculation when the computer didn't
+record that figure. You can still flip any metric per dive from the profile legend
+without changing this default. See [Dive Profiles](Dive-Profiles).
+
+### Narcosis
+
+| Setting | What it does | Default |
+|---------|--------------|---------|
+| **Oxygen is narcotic** | Counts oxygen alongside nitrogen when estimating narcosis (END / equivalent narcotic depth) | On |
+| **END limit** | The equivalent narcotic depth you treat as your personal narcosis ceiling, adjustable from 20 to 50 m (66–164 ft) | 30 m (98 ft) |
 
 ## Appearance
 
-### Theme Mode
+Controls the app's look and the layout of every list and detail screen. Appearance
+is a lightweight hub: a few **General** choices, then a tile for each major section
+that opens that section's own appearance options.
 
-| Option | Description |
-|--------|-------------|
-| **Light** | Always light theme |
-| **Dark** | Always dark theme |
-| **System** | Follow device setting |
+<!-- screenshot: images/settings/appearance.png — appearance settings -->
 
-## Decompression Settings
+### General
 
-Configure the Buhlmann algorithm parameters:
+| Setting | What it does |
+|---------|--------------|
+| **Current theme** | Opens the theme gallery (see below) |
+| **Theme mode** | **System** (follow the device), **Light**, or **Dark** |
+| **Language** | App language, or **System** to follow the device locale |
+| **Map style** | Basemap for maps: **OpenStreetMap**, **OpenTopoMap**, or **ESRI Satellite** |
+| **Navigation** | Customize the phone bottom bar (see [Navigation & layout](#navigation--layout)) |
 
-### Gradient Factors
+The **theme gallery** is a grid of selectable visual themes — **Submersion**,
+**Console**, **Tropical**, **Minimalist**, and **Deep** — each pairing a colour
+palette and typography. Tap one to apply it; theme mode (light/dark/system) still
+applies on top of your choice.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **GF Low** | 30 | Gradient factor at depth |
-| **GF High** | 70 | Gradient factor at surface |
+### Section appearance
 
-<div class="tip">
-<strong>Common Presets:</strong>
-<ul>
-<li>Conservative: 30/70</li>
-<li>Moderate: 40/85</li>
-<li>Aggressive: 55/95</li>
-</ul>
-</div>
+Under **Sections**, each major area — **Dives**, **Sites**, **Buddies**, **Trips**,
+**Equipment**, **Dive Centers**, **Certifications**, and **Courses** — has its own
+appearance page. What you can set depends on the section, but typically includes:
 
-### O2 Limits
+- **List view** — the default layout for that section's list: **Detailed**,
+  **Compact**, or **Table** (Certifications and Courses offer Detailed and Table).
+- **List fields** — which columns or card fields appear, and in what order (opens
+  the column editor described in [Navigation & layout](#navigation--layout)).
+- **Card colouring** *(Dives)* — tint dive cards by a numeric attribute: **None**,
+  **Depth**, **Duration**, or **Temperature**, using a gradient preset (**Ocean**,
+  **Thermal**, **Sunset**, or **Forest**) or a custom two-colour gradient.
+- **Map background** *(Dives, Sites)* — show a faint site map behind cards.
+- **Table mode** — toggle the details pane, and for dives the inline **profile
+  panel** and **data-source badges**.
+- **Dive profile** *(Dives)* — the chart's right-hand axis metric, and markers for
+  max depth, tank-pressure thresholds, gas switches, and the gas timeline. A
+  **Default visible metrics** tile sets which overlays (depth, temperature,
+  pressure, SAC, events, ceiling, ascent-rate colouring, NDL, TTS, CNS, OTU,
+  ppO₂/ppN₂/ppHe, gas density, GF, surface GF, mean depth) are switched on for new
+  profiles. See [Dive Profiles](Dive-Profiles).
+- **Dive details** *(Dives)* — reorder and hide the sections on the dive detail
+  screen.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **ppO2 Max Working** | 1.4 bar | Limit during working portion |
-| **ppO2 Max Deco** | 1.6 bar | Limit during deco stops |
-| **CNS Warning** | 80% | When to show warning |
+> [!TIP]
+> Card colouring turns a long dive list into a quick visual scan — colour by depth
+> to spot your deeper dives at a glance, or by temperature to find the cold ones.
 
-### Ascent Rate
+## Navigation & layout
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **Warning Rate** | 9 m/min | Yellow warning threshold |
-| **Critical Rate** | 12 m/min | Red alert threshold |
+Customizes where things sit on screen.
 
-### Profile Display
+- **Navigation customization** (Settings → Appearance → Navigation) controls the
+  phone **bottom bar**. **Home** (first slot) and **More** (last slot) are pinned;
+  you choose which destinations fill the slots between them and drag them into
+  order. A **Reset** button restores the defaults. On wide screens the side
+  navigation rail shows every destination and is unaffected.
+- **Column / field configuration** (reached from a section's **List fields** tile)
+  controls each list. In **Table** view you choose which columns are visible,
+  reorder them, pin columns, and save named presets. In **card** views you assign
+  fields to the title, subtitle, and stat slots. A **Reset to default** option is
+  always available.
+- **Dive detail sections** (Settings → Appearance → Dives → Dive details) reorders
+  and hides the sections of the dive detail screen. A short list of core sections
+  is always shown.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **Show Ceiling** | On | Display deco ceiling curve |
-| **Show Ascent Rate** | On | Color-code ascent rate |
-| **Show NDL** | On | Display NDL on profile |
+## Notifications
 
-## Default Values
+Optional reminders for upcoming equipment service. Submersion checks your gear's
+service schedule and certification dates and can notify you before something comes
+due. See [Equipment](Equipment) and [Certifications & Courses](Certifications-and-Courses).
 
-Set defaults for new dives:
+| Setting | What it does | Default |
+|---------|--------------|---------|
+| **Enable service reminders** | Turns on local notifications (prompts for permission the first time) | On |
+| **Remind before due** | How many days ahead to alert — pick any of **7**, **14**, **30** days | 7, 14, 30 |
+| **Reminder time** | The time of day reminders are delivered | 09:00 |
 
-| Setting | Description |
-|---------|-------------|
-| **Default Dive Type** | Pre-selected dive type |
-| **Default Tank Volume** | Pre-filled tank size |
-| **Default Start Pressure** | Pre-filled start pressure |
+> [!NOTE]
+> Reminders are delivered by your device, so they need notification permission
+> granted to Submersion. If reminders never arrive, check your system notification
+> settings for the app.
 
-## API Keys
+## Manage
 
-Enable external services by adding API keys:
+Curators for the reusable lists Submersion offers when you log a dive. Editing them
+here keeps your pick-lists tidy everywhere they appear.
 
-### OpenWeatherMap
+| Item | What it manages |
+|------|-----------------|
+| **Dive types** | The dive-type categories (recreational, training, technical, and any you add) |
+| **Tank presets** | Saved tank configurations — size and working pressure — for quick reuse |
+| **Species** | The marine-life library used when recording sightings — see [Marine Life & Photos](Marine-Life-and-Photos) |
+| **Tags** | Custom tags for organizing and filtering dives |
 
-For weather data at dive sites:
+When you keep more than one diver profile, a **Shared data** section also appears,
+letting you share sites and trips across profiles and bulk-share everything you
+already have.
 
-1. Sign up at [openweathermap.org](https://openweathermap.org/)
-2. Get your free API key
-3. Enter in **Settings** > **API Keys** > **Weather**
+## Data
 
-### World Tides
+Backup, sync, storage, and data-repair tools.
 
-For tide predictions:
+| Item | What it does |
+|------|--------------|
+| **Site match sensitivity** | How eagerly Submersion suggests an existing site when you log a dive: **Strict**, **Balanced**, or **Relaxed** |
+| **Backup** | Create and restore full backups — see [Backup & Restore](Backup-and-Restore) |
+| **Cloud Sync** | Keep devices in sync through your own cloud storage — see [Multi-Device Sync](Multi-Device-Sync) |
+| **Database storage** | Where the database file lives (app default, or a folder you choose) |
+| **Offline maps** | Download map regions for use without a connection |
+| **Fix dive times** | Bulk-adjust the timestamps of imported dives (see below) |
+| **Media sources** | Where photos and files come from — photo library, files, URLs, and services |
 
-1. Sign up at [worldtides.info](https://www.worldtides.info/)
-2. Get your API key
-3. Enter in **Settings** > **API Keys** > **Tides**
+> [!NOTE]
+> **Cloud Sync now appears on every platform.** The page itself shows the backends
+> your platform supports — iCloud on Apple devices, S3-compatible storage
+> everywhere (iOS, Android, macOS, Windows, Linux). Sync credentials are stored in
+> the device keychain, not in your dive database. See [Multi-Device Sync](Multi-Device-Sync).
 
-## Cloud Sync
+## Tools
 
-Configure cloud synchronization. For a complete guide to syncing across devices &mdash; including a free Cloudflare R2 setup &mdash; see [Multi-Device Sync](Multi-Device-Sync).
+A few of the **Data** entries are repair and utility tools rather than preferences:
 
-### Google Drive
+- **Fix dive times** corrects timestamps on imported dives — handy when a batch
+  came in shifted by a time-zone offset. Submersion stores dive times as their
+  wall-clock value, so a dive logged at 14:00 local reads 14:00 everywhere; this
+  tool fixes older imports that landed offset.
+- **Data source preferences** (under [Decompression](#decompression)) switch each
+  decompression metric between the dive computer's figures and Submersion's own
+  calculations.
+- **Offline maps** and **Media sources** (under [Data](#data)) manage downloaded
+  map regions and where imported photos and files come from.
+- **Debug logs** — when debug mode is on, a **Debug** section appears with a log
+  viewer for troubleshooting and bug reports. See [Debug Mode](Debug-Mode).
 
-1. Go to **Settings** > **Cloud Sync**
-2. Tap **Connect Google Drive**
-3. Sign in with your Google account
-4. Grant permissions
-5. Sync is enabled
+## Diver profile
 
-### iCloud
-
-1. Go to **Settings** > **Cloud Sync**
-2. Tap **Connect iCloud**
-3. Sign in if prompted
-4. Sync is enabled
-
-Submersion uses an app-managed JSON sync file stored in a **Submersion Sync** folder
-in your cloud provider. If you switch to a custom storage folder, app-managed cloud
-sync is disabled and your storage provider handles syncing instead.
-
-### S3-Compatible Storage
-
-Sync through any S3-compatible storage provider &mdash; Cloudflare R2, Amazon S3,
-Backblaze B2, MinIO, or a self-hosted server. Available on every platform.
-
-1. Go to **Settings** > **Cloud Sync**
-2. Tap **S3-Compatible Storage**
-3. Enter your **Endpoint URL**, **Bucket**, **Access Key ID**, and **Secret Access Key**
-4. Tap **Test Connection**, then **Save**
-
-See [Multi-Device Sync](Multi-Device-Sync) for a step-by-step Cloudflare R2 example.
-
-### Sync Options
-
-| Option | Description |
-|--------|-------------|
-| **Auto Sync** | Sync automatically when data changes |
-| **Sync on Launch** | Run a sync when the app starts |
-| **Sync on Resume** | Run a sync when returning to the app |
-| **Sync Now** | Manual sync trigger |
-| **Last Sync** | When last synced |
-
-## Diver Profiles
-
-### Switching Divers
-
-If you have multiple profiles:
-
-1. Go to **Settings** > **Divers**
-2. Tap the profile you want to use
-3. That profile becomes active
-
-### Adding a Diver
-
-1. Go to **Settings** > **Divers**
-2. Tap **+ Add Diver**
-3. Enter name and details
-4. Save
-
-### Editing Your Profile
-
-1. Go to **Settings** > **Divers**
-2. Tap **Edit** on your profile
-3. Update information:
-   - Name, email, phone
-   - Emergency contact
-   - Medical info
-   - Insurance details
-4. Save changes
-
-### Deleting a Profile
-
-<div class="warning">
-<strong>Warning:</strong> Deleting a profile removes ALL associated data including dives, sites, and gear.
-</div>
-
-1. Go to **Settings** > **Divers**
-2. Swipe left on the profile
-3. Tap **Delete**
-4. Confirm deletion
-
-## Dive Computers
-
-Manage paired dive computers:
-
-| Action | Description |
-|--------|-------------|
-| **Add** | Pair a new computer |
-| **Rename** | Change display name |
-| **Remove** | Unpair a computer |
-| **Download** | Fetch dives |
-
-[Learn more about dive computers &rarr;](Dive-Computer)
-
-## Import/Export
-
-Access data management:
-
-| Action | Description |
-|--------|-------------|
-| **Import** | UDDF, CSV, or backup |
-| **Export** | UDDF, CSV, or PDF |
-| **Backup** | Full database backup |
-| **Restore** | Restore from backup |
-
-[Learn more about import/export &rarr;](Import-Export)
+Opens your diver profile, where you switch the active diver, add or remove profiles,
+and edit personal, emergency-contact, medical, insurance, and certification details.
+Because almost every setting on this page is per-diver, the active diver chosen here
+determines which set of preferences is in effect. Full details are in
+[Diver Profile](Diver-Profile).
 
 ## About
 
-View app information:
+App information and housekeeping.
 
-| Info | Description |
-|------|-------------|
-| **Version** | Current app version |
-| **Build** | Build number |
-| **Licenses** | Open source licenses |
-| **GitHub** | Link to repository |
-| **Report Issue** | Link to issue tracker |
+| Item | What it does |
+|------|--------------|
+| **About Submersion** | App name, version, and description |
+| **Open-source licenses** | Licenses for the libraries Submersion uses |
+| **Report issue** | Opens the project's issue tracker |
+| **Check for updates** | On non-store builds, checks for and installs new versions |
 
-## Resetting Settings
+> [!TIP]
+> Tapping the version number five times enables **debug mode**, which adds a
+> **Debug** section with detailed logs. See [Debug Mode](Debug-Mode).
 
-To reset all settings to defaults:
+## See also
 
-1. Go to **Settings** > **About**
-2. Tap **Reset Settings**
-3. Confirm
-
-<div class="warning">
-<strong>Note:</strong> This resets preferences only, not your dive data.
-</div>
-
-## Per-Diver Settings
-
-Many settings are stored per-diver:
-
-| Per-Diver | Global |
-|-----------|--------|
-| Units | Theme |
-| GF settings | API keys |
-| Default values | Cloud accounts |
-| Display options | App version |
-
-This means each diver can have their own preferences when switching profiles.
+- [Diver Profile](Diver-Profile) — manage divers and the per-diver data behind these settings
+- [Dive Profiles](Dive-Profiles) — how the decompression and overlay settings shape the chart
+- [Backup & Restore](Backup-and-Restore) — protect your dive log
+- [Multi-Device Sync](Multi-Device-Sync) — keep every device in step
