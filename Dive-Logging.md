@@ -432,4 +432,5 @@ Gas**, **Start Pressure**, **End Pressure**, **SAC Rate**, **Water Temp**,
 - [Your first dive](First-Dive) &mdash; a guided walk-through of logging dive one.
 - [Dive Profiles & Deco](Dive-Profiles) &mdash; profiles, gradient factors, and oxygen tracking.
 - [Dive Computers](Dive-Computer) &mdash; downloading dives from a computer or watch.
+- [Import / Export](Import-Export) &mdash; bringing dives in from files and exporting your log.
 - [Glossary](Glossary) &mdash; SAC, MOD, MND, CNS, OTU, GF, and other terms.

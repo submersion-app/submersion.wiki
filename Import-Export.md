@@ -218,6 +218,7 @@ These three features look similar but do different jobs — keep them straight:
 ## See also
 
 - [Dive Computer](Dive-Computer) — download dives over Bluetooth, USB, or Apple Watch
+- [Dive Logging](Dive-Logging) — what happens to dives once they are imported
 - [Backup & Restore](Backup-and-Restore) — full database snapshots
 - [Multi-Device Sync](Multi-Device-Sync) — keep devices in step
 - [Settings](Settings) — units, date format, and import defaults

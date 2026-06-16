@@ -297,5 +297,6 @@ they are recomputed from whichever profile is current after an edit.
 
 - [Dive Logging](Dive-Logging) &mdash; recording and editing the dives that own these profiles.
 - [Dive Computer](Dive-Computer) &mdash; downloading dives and their sampled data.
+- [Import / Export](Import-Export) &mdash; importing dives with profile samples from files.
 - [Settings](Settings) &mdash; gradient factors, ascent-rate and ppO2 thresholds, default overlays, and tissue colours.
 - [Glossary](Glossary) &mdash; definitions of NDL, TTS, CNS, OTU, GF, ppO2, SAC, and more.

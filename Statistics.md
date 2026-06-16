@@ -210,4 +210,5 @@ the records fill in as you log dives.
 - [Dashboard](Dashboard) &mdash; your day-to-day home view and recent dives
 - [Diver-Profile](Diver-Profile) &mdash; set prior experience so career totals are complete
 - [Dive-Profiles](Dive-Profiles) &mdash; the depth data behind Profile Analysis
+- [Planning](Planning) &mdash; project gas use and plan repetitive dives
 - [Glossary](Glossary) &mdash; SAC, deco, and other terms defined

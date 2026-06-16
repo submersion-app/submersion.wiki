@@ -74,8 +74,8 @@ apply to the whole dive:
 - **GF Low / GF High** — the gradient factors that set how conservative the
   decompression model is, each adjustable from 10 to 100. Gradient factors (GF)
   scale how close the model lets your tissues approach their theoretical limits:
-  a *lower* number is more conservative. The defaults are **30 / 70**. See
-  [Glossary](Glossary) for a fuller explanation.
+  a *lower* number is more conservative. They start from your app settings
+  (**GF 50/85** by default). See [Glossary](Glossary) for a fuller explanation.
 - **SAC rate** — your surface air consumption (SAC), the volume of gas you
   breathe per minute at the surface, adjustable from 8 to 30 L/min. This drives
   the gas-use projections.

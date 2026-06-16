@@ -70,8 +70,9 @@ or set your own with the **GF Low** and **GF High** sliders (each adjustable fro
 | **Custom** | Your values | Set both sliders by hand |
 
 > [!NOTE]
-> A lower GF is *more* conservative. New profiles you calculate use a default of
-> **GF 30/70** until you change it here.
+> A lower GF is *more* conservative. New divers start on the **Medium** preset
+> (**GF 50/85**), and profiles you calculate use that default until you change it
+> here.
 
 ### Data source preferences
 
