@@ -1,235 +1,149 @@
-# Dive Computer Integration
+# Dive computers
 
-Download dives directly from 300+ dive computer models via Bluetooth or USB.
+Download your dives straight from a dive computer over Bluetooth or USB. Submersion reads the full profile &mdash; depth, temperature, tank pressure, gas mixes, decompression data, and more &mdash; and turns each recorded dive into a log entry, no cables-to-a-PC step required.
 
-## Supported Computers
+> [!NOTE]
+> **Where to find it:** There is no separate "Dive Computers" screen buried in Settings. You reach dive computers two ways: tap the **+** button on the **Dives** list and choose **Import from Computer**, or open the **Transfer** tab (in the main navigation) and use the **Dive Computers** section. Both lead to the same place &mdash; a list of computers you have used, plus a button to connect a new one.
 
-Submersion uses libdivecomputer to support most major dive computer brands:
+<!-- screenshot: images/dive-computer/discover.png — device discovery -->
 
-### Fully Tested
+## Supported computers and connections
 
-| Brand | Models |
-|-------|--------|
-| **Shearwater** | Perdix, Petrel, Teric, Peregrine |
-| **Suunto** | D-series, Vyper, Zoop, EON series |
-| **Mares** | Puck Pro, Smart, Quad |
-| **Aqualung** | i-series, Calm series |
-| **Garmin** | Descent series |
-| **Oceanic** | Multiple models |
-| **Scubapro** | G2, Galileo series |
+Submersion talks to dive computers through **libdivecomputer**, the same open-source engine behind Subsurface and other dive-log tools. That gives broad coverage across the major brands &mdash; **Shearwater, Suunto, Garmin, Mares, Scubapro, Oceanic, Aqualung, Cressi**, and many more models from other makers. If your computer is in libdivecomputer's device library, Submersion can download from it.
 
-### Connection Types
+Connections fall into three types:
 
-| Type | Description |
-|------|-------------|
-| **Bluetooth Classic** | Older Bluetooth standard |
-| **Bluetooth LE (BLE)** | Low energy Bluetooth |
-| **USB** | Wired connection (requires adapter) |
+| Connection | Best for | Notes |
+|------------|----------|-------|
+| **Bluetooth LE** | Most modern computers | The default for current Shearwater, Garmin, Suunto, Mares, and Pelagic-based models. Used on phones, tablets, and desktops. |
+| **Bluetooth Classic** | Older Bluetooth models | An earlier Bluetooth standard some legacy computers use. |
+| **USB** | Desktop only | A wired connection for computers that download over a cable or IrDA-to-USB clip. Available on macOS, Windows, and Linux &mdash; not on phones. |
 
-## Setting Up Your Computer
+When you scan, Submersion shows a **Bluetooth** tab and a **USB** tab. The Bluetooth tab discovers nearby devices live; the USB tab lists supported models grouped by manufacturer so you can pick yours and connect the cable.
 
-### First-Time Pairing
+> [!TIP]
+> Each discovered Bluetooth device is tagged. A **Supported** badge means the model is in libdivecomputer's library and should download automatically; a **Known** badge means you have already paired and downloaded from it before.
 
-1. Go to **Settings** > **Dive Computers**
-2. Tap **+ Add Computer**
-3. Put your dive computer in **Transfer Mode**
-4. Tap **Scan for Devices**
-5. Select your computer from the list
-6. Wait for pairing to complete
-7. Name your computer (e.g., "My Perdix")
+## Connecting a computer for the first time
 
-### Transfer Mode
+1. Put your dive computer into its transfer or Bluetooth mode. Every brand does this differently, so check your computer's manual &mdash; the app cannot wake the device for you.
+2. Start the connect flow: **Dives &rarr; + &rarr; Import from Computer**, or **Transfer &rarr; Dive Computers &rarr; Connect new computer**.
+3. **Scan.** On the **Bluetooth** tab, wait for your computer to appear, then tap it. (For a wired computer, switch to the **USB** tab, pick the model, and connect the cable.)
+4. **Confirm.** Give the computer a name you will recognise &mdash; for example, "My Perdix". A **Recognized Device** badge confirms Submersion knows how to talk to it. Tap **Connect & Download**.
+5. **Download.** Submersion connects and pulls in your dives, showing progress as it goes.
 
-Each computer enters transfer mode differently:
+After the first successful download, the computer is saved to your list so future downloads take a single tap.
 
-| Brand | How to Enable |
-|-------|---------------|
-| **Shearwater** | Menu > Bluetooth > Enable |
-| **Suunto** | Settings > Connectivity > Enable |
-| **Mares** | Settings > Transfer Mode |
-| **Garmin** | Settings > Dive App Connection |
+### Entering a BLE PIN code
 
-Consult your computer's manual for specific instructions.
+Some Bluetooth computers &mdash; notably **Aqualung and Apeks models built on the Pelagic chipset** (i300R, i330R, i470TC, i770R, Apeks DSX, and similar) &mdash; require a one-time PIN to pair. When one is needed, the computer shows a six-digit code on its own screen and Submersion pops up a **PIN Code Required** dialog. Type the code shown on the computer and tap connect.
 
-## Downloading Dives
+> [!TIP]
+> You normally only enter the PIN once per device. Submersion securely remembers the access code it derives from your PIN, so later downloads connect without asking again. If the computer is factory-reset, it will simply ask for a new PIN.
 
-### Quick Download
+## Downloading dives
 
-1. Put computer in transfer mode
-2. Open Submersion
-3. Go to **Dives** tab
-4. Tap **Download** icon in app bar
-5. Select your computer
-6. Wait for download
+Once a computer is saved, download from it by tapping it in your list (or the **download** icon next to it) and confirming. The download screen shows a progress ring, the current status, and each dive as it arrives.
 
-### From Computer Page
+<!-- screenshot: images/dive-computer/download-progress.png — download in progress -->
 
-1. Go to **Settings** > **Dive Computers**
-2. Tap your computer
-3. Tap **Download Dives**
+### New dives only vs. a full re-download
 
-## Download Options
+By default Submersion downloads **only the dives added since your last download**. It does this with libdivecomputer's fingerprint mechanism: after each successful import it remembers the newest dive, and on the next download the computer stops sending as soon as it reaches that point. This keeps downloads fast even on a computer that stores hundreds of dives.
 
-### Incremental Download with Fingerprint Tracking
+- The **first** download from a computer always pulls **everything** &mdash; there is no previous point to stop at.
+- If there is genuinely nothing new, you will see **No new dives to download &mdash; all dives from this computer have already been imported.**
+- To pull every dive again from scratch &mdash; for example after a problem, or to recover dives you deleted in the app &mdash; open the computer's detail page and choose **Re-import all dives**. This option appears only once the computer has a saved download history.
 
-By default, Submersion only downloads **new dives** since the last successful import. This works via fingerprint tracking: after each successful download, the app stores a `lastDiveFingerprint` for that dive computer. On the next download, libdivecomputer receives this fingerprint and stops reading as soon as it encounters the matching dive, skipping all previously imported data.
+> [!WARNING]
+> A full re-download of a computer with a large dive history can take several minutes. Keep the computer awake and within range for the whole transfer.
 
-The fingerprint is selected from the newest successfully imported dive (by start time). If no dives have fingerprints -- for example on the very first download -- a full download is performed automatically. You can also force a full download at any time (see below).
+### Staying on the download screen
 
-### Force Full Download
+A download holds an open Bluetooth connection, so leaving the screen mid-transfer would silently abandon it. If you press back, switch tabs, or close the screen while a download is running, Submersion asks first:
 
-To re-download all dives:
+> **Download in Progress** &mdash; Leaving will cancel the current download from your dive computer.
 
-1. Go to computer settings
-2. Tap **Download All Dives**
-3. Confirm
+Choose **Stay** to keep downloading, or **Leave** to cancel and navigate away. You can also stop a download yourself at any time with the **Cancel** button on the progress screen.
 
-<div class="warning">
-<strong>Note:</strong> Full download may take several minutes for computers with many dives.
-</div>
+## After a download
 
-## Duplicate Detection
+### Duplicate detection
 
-Submersion automatically detects duplicates:
+Submersion checks every downloaded dive against the dives already in your log so the same dive does not appear twice. Matching uses the computer's own dive fingerprint plus a comparison of start time, depth, and duration, with a tolerance for small clock drift between devices. Each match is rated by confidence (exact, likely, or possible).
 
-### How It Works
+When a download contains dives that look like ones you already have, the import review step lets you decide what to do with each:
 
-1. Compares date/time, depth, duration
-2. Fuzzy matching accounts for clock drift
-3. Duplicate dives are flagged
+| Action | What it does |
+|--------|--------------|
+| **Skip** | Leave the existing dive as-is and do not import the download. |
+| **Import as new** | Add it as a separate dive anyway. |
+| **Consolidate** | Attach the download to the matching dive as an additional computer's data (see below). |
+| **Replace source** | Swap the matched dive's recorded data for this freshly downloaded version. |
 
-### Duplicate Actions
+### Matching dives to sites
 
-When duplicates are found:
+If your downloaded dives carry GPS coordinates (see **Surface GPS** below), the import summary offers a **Match sites** step. It looks at the newly imported dives that have a position but no [dive site](Dive-Sites) yet, ranks your existing sites by distance, and proposes the nearest one &mdash; automatically assigning a clear match or suggesting candidates for you to confirm. Dives without GPS are not affected; you assign their sites by hand. You can also run this review any time from the **Dives** list menu under **Match sites**.
 
-- **Skip** - Don't import (default)
-- **Update** - Merge new data into existing
-- **Import Anyway** - Create duplicate entry
+### Which diver the dives belong to
 
-## Profile Data
+Downloaded dives are filed under the [diver profile](Diver-Profile) that is active when you download. If two people share one physical computer, each diver keeps their **own** record of that device and their own dives &mdash; switching the active profile keeps the two libraries cleanly separate.
 
-Downloaded dives include full profile data:
+### Linked computer
 
-| Data Point | Description |
-|------------|-------------|
-| **Depth** | Sampled every 1-10 seconds |
-| **Temperature** | Water temperature |
-| **Pressure** | Tank pressure (if AI) |
-| **Heart Rate** | If supported by computer |
-| **NDL** | No-decompression limit |
-| **Ceiling** | Deco ceiling (if applicable) |
+Each dive Submersion downloads stays linked to the computer that recorded it. On a dive's detail page, the dive-computer row is tappable and jumps straight to that computer's page, where you can see its stats and download again.
 
-### Profile Analysis
+## Your computer's page
 
-After download, access full analysis:
+Tap any saved computer to open its detail page. It shows the model, serial number, connection type, and notes, plus statistics for **dives imported** and **last download**. From here you can:
 
-- Profile visualization
-- Decompression data
-- O2 toxicity tracking
+- **Download dives** &mdash; pull new dives from this computer.
+- **View dives** &mdash; jump to the [Dives](Dive-Logging) list filtered to this computer (by serial number).
+- **Re-import all dives** &mdash; force a full re-download (shown once a download history exists).
+- **Star it** as a favorite, **edit** its name and notes, or **delete** it.
 
-## Multi-Computer Support
+## Using more than one computer
 
-### Multiple Devices
+Many divers wear two computers for redundancy, or switch between a primary and a backup. Submersion handles this in two ways.
 
-You can pair multiple dive computers:
+**Separate computers, separate records.** Pair as many computers as you like. Each keeps its own dive count, fingerprint, and download history.
 
-- Different computers for different diving
-- Backup computers on same dive
-- Shared device (rental)
+**One dive, multiple computers.** When you download the *same* dive from a second computer, choose **Consolidate** at the duplicate review to attach it to the existing dive as an additional data source rather than creating a duplicate. A consolidated dive keeps every computer's full profile:
 
-### Multi-Profile Dives
+- The **dive profile** chart can overlay each computer's depth (and ceiling, temperature, and other traces) with per-computer toggles, so you can compare them side by side. The primary computer draws as a solid line; others as dashed lines.
+- A **Computers** section on the dive detail lists each device with its own max depth, duration, temperature, and decompression settings.
+- You can promote any computer to **primary** (its readings become the dive's headline figures) or **unlink** one to split it back out into its own dive.
 
-If you dive with multiple computers simultaneously:
+If you did not consolidate at download time, you can still merge later: open a dive, choose **Merge with another dive**, and pick the matching dive recorded by the other computer.
 
-1. Download from each computer
-2. Dives are matched by time
-3. Each profile is stored separately
-4. Select **primary profile** for statistics
+> [!TIP]
+> The **primary** computer supplies the numbers used in your [statistics](Statistics) and summaries. Set whichever computer you trust most &mdash; usually your most accurate or most featureful one &mdash; as primary.
 
-<div class="tip">
-<strong>Tip:</strong> The primary profile is used for statistics. Usually choose your most accurate computer.
-</div>
+## Surface GPS (Shearwater Swift)
 
-### Linked Dive Computers
+If you dive a **Shearwater Swift GPS** transmitter paired with a compatible Shearwater computer (Perdix, Petrel, Teric, and family), the transmitter records a GPS fix at **entry** (start of descent) and **exit** (on surfacing). Submersion reads both points during a direct download and stores them with the dive.
 
-When a dive is downloaded from a computer, the dive record is automatically linked to that computer. On the dive detail page, tapping the computer name navigates to that computer's detail page. This link is also preserved in UDDF imports where equipment references identify the source computer.
+On the dive's detail page you then get:
 
-## Computer Statistics
+- **Entry and exit pins** on the header map, with a line showing your surface drift between them.
+- An optional **Surface GPS** section listing the entry and exit coordinates, the drift distance and bearing, and an **Open in Maps** button.
 
-Each computer page shows:
-
-| Stat | Description |
-|------|-------------|
-| **Dives Downloaded** | Total from this computer |
-| **Last Download** | When last synced |
-| **Deepest Dive** | Max depth recorded |
-| **Longest Dive** | Max duration recorded |
-| **Date Range** | First to last dive |
+These coordinates are read straight from the dive computer's log and are read-only. They are recorded **per dive** &mdash; they do not silently create or move dive sites &mdash; but, as noted above, they are exactly what the post-download **Match sites** step uses to suggest a site for each dive.
 
 ## Troubleshooting
 
-### Computer Not Found
+| Problem | What to try |
+|---------|-------------|
+| **The computer never appears when scanning** | Put it back into transfer/Bluetooth mode (it often times out), make sure Bluetooth is on, and keep the two devices close together. On Android, grant the Bluetooth/Nearby Devices permission when prompted. |
+| **"Device not found. Make sure your computer is nearby and in transfer mode."** | The computer dropped out of pairing mode or moved out of range. Re-enable its transfer mode and scan again. |
+| **The connection fails partway through** | Check the computer's battery, keep it within range for the whole transfer, and try again &mdash; incremental download means a retry only re-fetches what is missing. |
+| **A PIN dialog keeps reappearing** | You may have mistyped the code. Each retry shows a fresh code on the computer; enter the current one. |
+| **No dives downloaded** | If the computer is already up to date you will see the "no new dives" message &mdash; that is expected. To pull older dives again, use **Re-import all dives**. |
+| **USB tab is empty / missing** | USB download is desktop-only (macOS, Windows, Linux). On a phone or tablet, use Bluetooth instead. |
 
-- Ensure computer is in transfer mode
-- Check Bluetooth is enabled on phone/computer
-- Try restarting both devices
-- Move devices closer together
+## See also
 
-### Connection Fails
-
-- Check battery on dive computer
-- Try forgetting and re-pairing
-- Update dive computer firmware
-- Ensure Submersion has Bluetooth permission
-
-### Partial Download
-
-- Check dive computer battery
-- Don't move away during transfer
-- Try downloading fewer dives at once
-
-### Missing Profile Data
-
-Some older computers don't store profiles:
-
-- Dive summary only (no samples)
-- Limited to depth/time data
-- No temperature or pressure
-
-### Wrong Time Zone
-
-If dive times are offset:
-
-1. Check computer's clock setting
-2. Adjust in Submersion if needed
-3. Computer time should match local time when diving
-
-## Permissions
-
-Submersion needs these permissions:
-
-| Permission | Purpose |
-|------------|---------|
-| **Bluetooth** | Communicate with computers |
-| **Location** | Required for Bluetooth on Android |
-| **Nearby Devices** | Android 12+ Bluetooth access |
-
-## Best Practices
-
-### Regular Downloads
-
-- Download after each dive or dive day
-- Don't wait until memory is full
-- Keeps log current
-
-### Before Trips
-
-- Download all dives before traveling
-- Backup to export file
-- Verify everything is synced
-
-### After Firmware Updates
-
-- Re-pair if connection issues
-- Download may reset to full
-- Check all dives transferred
+- [Dive logging](Dive-Logging) &mdash; what happens to dives once they are imported.
+- [Dive profiles](Dive-Profiles) &mdash; reading and overlaying the depth and decompression data you downloaded.
+- [Dive sites](Dive-Sites) &mdash; how the post-download site matching works.
+- [Import and export](Import-Export) &mdash; bringing in dives from files instead of a computer.
