@@ -1,12 +1,35 @@
+**Getting Started**
 - [Home](Home)
 - [Installation](Installation)
 - [Your First Dive](First-Dive)
-- [Dive Logging](Dive-Logging)
-- [Dive Sites](Dive-Sites)
-- [Equipment](Equipment)
-- [Statistics](Statistics)
-- [Import/Export](Import-Export)
+
+**Logging Your Dives**
+- [The Dashboard](Dashboard)
+- [Logging Dives](Dive-Logging)
+- [Dive Profiles & Deco](Dive-Profiles)
 - [Dive Computers](Dive-Computer)
+- [Import & Export](Import-Export)
+
+**Your Dive World**
+- [Dive Sites](Dive-Sites)
+- [Trips](Trips)
+- [Buddies & Dive Centers](Buddies-and-Dive-Centers)
+- [Marine Life & Photos](Marine-Life-and-Photos)
+
+**Diver & Gear**
+- [Certifications & Courses](Certifications-and-Courses)
+- [Equipment](Equipment)
+- [Diver Profile & Multi-Diver](Diver-Profile)
+
+**Insights & Planning**
+- [Statistics & Records](Statistics)
+- [Planning & Calculators](Planning)
+
+**Setup & Data**
 - [Settings](Settings)
+- [Backup & Restore](Backup-and-Restore)
 - [Multi-Device Sync](Multi-Device-Sync)
 - [Debug Mode](Debug-Mode)
+
+**Reference**
+- [Glossary](Glossary)
