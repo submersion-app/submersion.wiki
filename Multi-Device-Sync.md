@@ -146,9 +146,14 @@ keys on that device; it does not touch the data already in your bucket.
   If you enter a plain `http://` endpoint, the app warns you that credentials and
   dive data will travel unencrypted &mdash; only do this on a trusted local network.
 - **Encrypted at rest.** Cloudflare R2, like most S3 providers, automatically
-  encrypts stored objects at rest. Submersion does not add its own separate
-  encryption layer on top, so a private bucket and a tightly scoped access token
-  are your main protections.
+  encrypts stored objects at rest. This protects your data from outsiders, but
+  the storage provider itself can still read it.
+- **Optional end-to-end encryption.** For a private bucket, a scoped token and
+  the provider's at-rest encryption are usually enough. If you want your storage
+  provider to be unable to read your logbook at all, turn on **end-to-end
+  encryption**: Submersion then encrypts every sync file and cloud backup on your
+  device before upload, with a key only you hold. See
+  **[Encrypted Sync](Encrypted-Sync)**.
 
 ---
 

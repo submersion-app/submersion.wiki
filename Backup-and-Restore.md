@@ -62,6 +62,11 @@ Automatic backups can be turned on in **Settings → Data → Backup / Restore**
 | **Backup location** | A folder you choose, or the app default (`Submersion/Backups` in the app documents directory) |
 | **Cloud backup** | Upload each auto-backup to your cloud sync storage (visible when sync is configured) |
 
+If you have turned on [end-to-end encryption](Encrypted-Sync), cloud backups are
+encrypted with your passphrase before upload, and each one is self-contained &mdash;
+you can restore it on a new device by entering the passphrase, even before sync is
+set up there. Backups saved to a local folder or the share sheet stay unencrypted.
+
 ## Automatic backup before app upgrades
 
 When Submersion upgrades its internal database schema — something that happens automatically when you update the app — it saves a backup of your database before the upgrade runs. This safety copy appears in the backup history with a migration badge showing the schema versions it spans (for example, `v63 → v64`). Up to three of these pre-migration backups are kept automatically; pinned ones are never deleted.
