@@ -9,6 +9,7 @@
 - [Dive Profiles & Deco](Dive-Profiles)
 - [Dive Computers](Dive-Computer)
 - [Import & Export](Import-Export)
+- [Data Quality Assistant](Data-Quality-Assistant)
 
 **Your Dive World**
 - [Dive Sites](Dive-Sites)

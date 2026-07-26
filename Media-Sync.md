@@ -12,8 +12,8 @@ those copies to your other devices on demand. It is entirely optional, off by
 default, and configured separately from Cloud Sync.
 
 <div class="tip">
-<strong>In the app this lives under Settings &rarr; Photos &amp; Media &rarr;
-Media Storage.</strong> "Photos &amp; Media" splits into two ideas: <em>where
+<strong>In the app this lives under Settings &rarr; Data &rarr; Photos &amp;
+Media &rarr; Media Storage.</strong> "Photos &amp; Media" splits into two ideas: <em>where
 photos come from</em> (your gallery, files, URLs &mdash; see
 <a href="Marine-Life-and-Photos">Marine Life &amp; Photos</a>) and <em>where
 copies are kept</em>, which is this page.
@@ -56,7 +56,7 @@ database sync at all.
 
 ## Connecting
 
-1. Go to **Settings &rarr; Photos & Media &rarr; Media Storage**.
+1. Go to **Settings &rarr; Data &rarr; Photos & Media &rarr; Media Storage**.
 2. Pick a provider with the **Provider** selector.
 3. For **Dropbox**, **Google Drive** or **iCloud**, tap **Connect &lt;provider&gt;**
    and complete the sign-in. There is nothing else to fill in.

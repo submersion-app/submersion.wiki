@@ -222,3 +222,4 @@ These three features look similar but do different jobs — keep them straight:
 - [Backup & Restore](Backup-and-Restore) — full database snapshots
 - [Multi-Device Sync](Multi-Device-Sync) — keep devices in step
 - [Settings](Settings) — units, date format, and import defaults
+- [Data Quality Assistant](Data-Quality-Assistant) — reviewing imported dives for clock, profile, and duplicate problems
