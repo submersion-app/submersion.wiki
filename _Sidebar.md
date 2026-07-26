@@ -24,6 +24,7 @@
 **Insights & Planning**
 - [Statistics & Records](Statistics)
 - [Planning & Calculators](Planning)
+- [Safety & Emergency](Safety)
 
 **Setup & Data**
 - [Settings](Settings)

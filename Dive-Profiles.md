@@ -300,3 +300,4 @@ they are recomputed from whichever profile is current after an edit.
 - [Import / Export](Import-Export) &mdash; importing dives with profile samples from files.
 - [Settings](Settings) &mdash; gradient factors, ascent-rate and ppO2 thresholds, default overlays, and tissue colours.
 - [Glossary](Glossary) &mdash; definitions of NDL, TTS, CNS, OTU, GF, ppO2, SAC, and more.
+- [Safety](Safety) &mdash; the post-dive safety review built on this profile analysis.

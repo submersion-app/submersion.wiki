@@ -85,3 +85,4 @@ Open the Diver Profile hub and tap the overflow menu (⋮) in the top-right corn
 - [Statistics](Statistics) — lifetime dive totals, including prior-experience offsets
 - [Certifications and Courses](Certifications-and-Courses) — certifications tied to a diver profile
 - [Multi-Device Sync](Multi-Device-Sync) — how multiple-diver profiles are kept in sync across devices
+- [Safety](Safety) — the offline emergency card built from these medical and contact details
