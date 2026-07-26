@@ -187,6 +187,9 @@ Photos from **local files** (linked by path or security-scoped bookmark) stay pe
 
 Photos from **network URLs** and **manifest feeds** are accessible on every device with a network connection, because the source is a URL rather than a device-local pointer.
 
+> [!TIP]
+> All of the above describes the app with no media store connected. If you turn on [Media Sync](Media-Sync), Submersion keeps a copy of each photo and video in cloud storage you control, and gallery and local-file photos become visible on every connected device — including devices that never had the original.
+
 ---
 
 ## See also
@@ -195,3 +198,4 @@ Photos from **network URLs** and **manifest feeds** are accessible on every devi
 - [Dive Sites](Dive-Sites) — site-level species lists and site details
 - [Statistics](Statistics) — marine life summaries and sighting trends
 - [Multi-Device Sync](Multi-Device-Sync) — how media resolves when syncing across devices
+- [Media Sync](Media-Sync) — keeping photo and video copies in your own cloud storage

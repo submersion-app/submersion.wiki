@@ -29,6 +29,7 @@
 - [Settings](Settings)
 - [Backup & Restore](Backup-and-Restore)
 - [Multi-Device Sync](Multi-Device-Sync)
+- [Media Sync](Media-Sync)
 - [Encrypted Sync](Encrypted-Sync)
 - [Debug Mode](Debug-Mode)
 
