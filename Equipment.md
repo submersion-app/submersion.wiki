@@ -179,3 +179,4 @@ The equipment summary (visible when no item is selected on wider screens) shows 
 - [Trips](Trips) — see which gear you brought on a trip
 - [Settings](Settings) — configure notification defaults, default tank preset, and start pressure
 - [Import/Export](Import-Export) — import dives with tank data that can be matched to presets
+- [Weight Planner](Weight-Planner) — how equipment buoyancy attributes feed weight prediction

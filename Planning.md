@@ -319,3 +319,4 @@ glance how much longer you have to wait.
 - [Settings](Settings) — set the gradient factors and units these tools use
 - [Glossary](Glossary) — MOD, END, MND, GF, ppO₂, SAC, and the other terms used here
 - [Safety](Safety) — flying after diving, the post-dive review, and the emergency card
+- [Weight Planner](Weight-Planner) — predicted lead and placement from your own weighting history

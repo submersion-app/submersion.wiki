@@ -25,6 +25,7 @@
 **Insights & Planning**
 - [Statistics & Records](Statistics)
 - [Planning & Calculators](Planning)
+- [Weight Planner](Weight-Planner)
 - [Safety & Emergency](Safety)
 
 **Setup & Data**
