@@ -30,6 +30,7 @@
 
 **Setup & Data**
 - [Settings](Settings)
+- [Update Channels](Update-Channels)
 - [Backup & Restore](Backup-and-Restore)
 - [Multi-Device Sync](Multi-Device-Sync)
 - [Media Sync](Media-Sync)

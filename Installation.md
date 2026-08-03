@@ -122,9 +122,16 @@ flutter run -d macos   # or: windows, linux, ios, android
 Build-from-source instructions are developer-focused and not needed for
 normal use.
 
+## Want new features early?
+
+Submersion also has a **beta channel** — builds published from every change,
+on every platform. See [Update Channels](Update-Channels) for what that
+means and how to join.
+
 ## See also
 
 - [First-Dive](First-Dive)
+- [Update-Channels](Update-Channels)
 - [Multi-Device-Sync](Multi-Device-Sync)
 - [Backup-and-Restore](Backup-and-Restore)
 - [Settings](Settings)
