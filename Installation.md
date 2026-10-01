@@ -14,10 +14,18 @@ up to date automatically.
 
 ## Android
 
-Download the latest APK from
-**[GitHub Releases](https://github.com/submersion-app/submersion/releases)**.
+Install Submersion from Google Play:
 
-Requires **Android 8.0 (API 26)** or later.
+**[Submersion Dive Log on Google Play](https://play.google.com/store/apps/details?id=app.submersion)**
+
+Requires **Android 8.0 (API 26)** or later. Once installed, Google Play keeps
+Submersion up to date automatically.
+
+### Installing the APK instead
+
+If you would rather not use Google Play (on a device without Google services,
+for example), download the latest APK from
+**[GitHub Releases](https://github.com/submersion-app/submersion/releases)**.
 
 > [!NOTE]
 > Because the APK comes from outside the Play Store, Android will ask you to
@@ -94,7 +102,7 @@ How updates reach you depends on the platform:
 | Platform | Update mechanism |
 |----------|-----------------|
 | **iOS** | App Store handles updates automatically |
-| **Android** | Submersion checks GitHub Releases; a banner appears in-app when a new version is ready to download |
+| **Android** | Google Play handles updates for Play installs; the APK checks GitHub Releases, and a banner appears in-app when a new version is ready to download |
 | **macOS** | Sparkle checks on launch and every few hours; a dialog prompts you to install and restart |
 | **Windows** | WinSparkle checks on launch and every few hours; an installer runs automatically on restart |
 | **Linux** | Submersion checks GitHub Releases; a banner appears in-app when a new version is ready to download |
