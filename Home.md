@@ -3,6 +3,7 @@ Welcome to the submersion wiki!
 ## How-to guides
 
 <!-- how-to-index:start (generated from the wiki's How-to pages; edits between these markers are replaced) -->
+- [How to identify the species in your dive photos and videos](How-to-identify-the-species-in-your-dive-photos-and-videos)
 - [How to tag dives automatically with logbook rules](How-to-tag-dives-automatically-with-logbook-rules)
 - [How to try any feature with the sample logbook](How-to-try-any-feature-with-the-sample-logbook)
 - [How to turn photos of a paper dive logbook into logged dives with Submersion and an AI agent](How-to-turn-photos-of-a-paper-dive-logbook-into-logged-dives-with-Submersion-and-an-AI-agent)
