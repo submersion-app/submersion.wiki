@@ -3,6 +3,7 @@ Welcome to the submersion wiki!
 ## How-to guides
 
 <!-- how-to-index:start (generated from the wiki's How-to pages; edits between these markers are replaced) -->
+- [How to manage cylinders gas and twin sets](How-to-manage-cylinders-gas-and-twin-sets)
 - [How to identify the species in your dive photos and videos](How-to-identify-the-species-in-your-dive-photos-and-videos)
 - [How to tag dives automatically with logbook rules](How-to-tag-dives-automatically-with-logbook-rules)
 - [How to try any feature with the sample logbook](How-to-try-any-feature-with-the-sample-logbook)
