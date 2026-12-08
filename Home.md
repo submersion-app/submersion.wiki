@@ -9,3 +9,7 @@ Welcome to the submersion wiki!
 - [How to try any feature with the sample logbook](How-to-try-any-feature-with-the-sample-logbook)
 - [How to turn photos of a paper dive logbook into logged dives with Submersion and an AI agent](How-to-turn-photos-of-a-paper-dive-logbook-into-logged-dives-with-Submersion-and-an-AI-agent)
 <!-- how-to-index:end -->
+
+## Benchmarks
+
+- [Species identification benchmark: the on-device model against Claude Opus, Sonnet and Haiku](Species-identification-benchmark)

@@ -115,3 +115,5 @@ Tagging or confirming a species on a dive's photo or video adds it to that dive'
 - Dives with a GPS position get better names, because the app uses the location to rule out species that don't live there.
 - Fish are its strong suit. It names corals and other life less often.
 - Treat every name as a suggestion. That's why everything goes through review before it's final.
+
+How accurate is it? See the [species identification benchmark](Species-identification-benchmark), which compares the on-device model with Claude Opus, Sonnet and Haiku on 1,075 underwater photos.
