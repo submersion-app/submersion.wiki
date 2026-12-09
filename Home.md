@@ -12,4 +12,4 @@ Welcome to the submersion wiki!
 
 ## Benchmarks
 
-- [Species identification benchmark: the on-device model against Claude Opus, Sonnet and Haiku](Species-identification-benchmark)
+- [Species identification benchmark: the on-device model against Claude Haiku, Sonnet, Opus and Fable](Species-identification-benchmark)
